@@ -105,10 +105,10 @@ export const PageSequenceNavigator: React.FC<PageSequenceNavigatorProps> = ({
           onClick={handlePrevious}
           disabled={isLeftDisabled}
           aria-label="Go to previous page"
-          className={`fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 ${
+          className={`fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1528] focus-visible:ring-offset-2 ${
             isLeftDisabled
               ? 'opacity-30 cursor-not-allowed bg-white/70 border border-slate-200 text-slate-400 shadow-none'
-              : 'bg-white/85 hover:bg-[#2563EB] text-slate-500 hover:text-white border border-slate-200/90 hover:border-[#2563EB] shadow-md hover:shadow-xl backdrop-blur-md hover:scale-105 sm:hover:scale-110 active:scale-95 cursor-pointer'
+              : 'bg-white/90 hover:bg-[#0B1528] text-slate-600 hover:text-white border border-slate-200/90 hover:border-[#0B1528] shadow-md hover:shadow-xl backdrop-blur-md hover:scale-105 sm:hover:scale-110 active:scale-95 cursor-pointer'
           }`}
         >
           <ArrowLeft className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -120,10 +120,10 @@ export const PageSequenceNavigator: React.FC<PageSequenceNavigatorProps> = ({
           onClick={handleNext}
           disabled={isRightDisabled}
           aria-label="Go to next page"
-          className={`fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 ${
+          className={`fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-200 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1528] focus-visible:ring-offset-2 ${
             isRightDisabled
               ? 'opacity-30 cursor-not-allowed bg-white/70 border border-slate-200 text-slate-400 shadow-none'
-              : 'bg-white/85 hover:bg-[#2563EB] text-slate-500 hover:text-white border border-slate-200/90 hover:border-[#2563EB] shadow-md hover:shadow-xl backdrop-blur-md hover:scale-105 sm:hover:scale-110 active:scale-95 cursor-pointer'
+              : 'bg-white/90 hover:bg-[#0B1528] text-slate-600 hover:text-white border border-slate-200/90 hover:border-[#0B1528] shadow-md hover:shadow-xl backdrop-blur-md hover:scale-105 sm:hover:scale-110 active:scale-95 cursor-pointer'
           }`}
         >
           <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" />

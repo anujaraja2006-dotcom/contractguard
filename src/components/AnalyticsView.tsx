@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  TrendingUp,
-  PieChart as PieIcon,
-  BarChart3,
-  Download,
-  Calendar,
-  Building2,
-  FileSpreadsheet,
-  Printer,
-  ShieldCheck,
-} from 'lucide-react';
+import { Download, BarChart3, ShieldCheck, Building2, AlertTriangle } from 'lucide-react';
 import { Contract, Company, Department } from '../types';
 import { TranslationDictionary } from '../i18n/translations';
 import { formatCurrency } from '../utils/contractUtils';
@@ -24,9 +14,9 @@ interface AnalyticsViewProps {
 
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   contracts,
-  companies,
+  companies: _companies,
   departments,
-  t,
+  t: _t,
   onExportReport,
 }) => {
   const [timeRange, setTimeRange] = useState<'Quarter' | 'Year' | 'All'>('Year');
@@ -39,10 +29,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
   const totalContracts = filteredContracts.length;
   const activeContracts = filteredContracts.filter((c) => c.status === 'Active').length;
-  const renewedContracts = filteredContracts.filter((c) => c.status === 'Renewed').length;
-  const expiredContracts = filteredContracts.filter((c) => c.status === 'Expired').length;
   const renewalRate = Math.round((activeContracts / (totalContracts || 1)) * 100);
-
   const totalValue = filteredContracts.reduce((sum, c) => sum + c.contractValue, 0);
 
   // Group by department
@@ -50,11 +37,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
     const matched = filteredContracts.filter((c) => c.departmentId === d.id);
     const value = matched.reduce((sum, c) => sum + c.contractValue, 0);
     return {
+      id: d.id,
       name: d.name,
       count: matched.length,
       value,
     };
   });
+  const maxDeptValue = Math.max(...deptBreakdown.map((d) => d.value), 1);
 
   // Group by risk
   const criticalCount = filteredContracts.filter((c) => c.riskLevel === 'Critical').length;
@@ -63,27 +52,41 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   const safeCount = filteredContracts.filter((c) => c.riskLevel === 'Safe').length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 text-[#0F172A]">
       {/* 1. Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
-          <span className="text-[11px] uppercase tracking-widest text-stone-500 font-semibold">
+          <span className="text-xs uppercase tracking-[0.18em] text-[#C84B31] font-bold">
             Intelligence
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1C1E] mt-1 tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#0F172A] mt-1 tracking-tight">
             Understand Your Contract Portfolio.
           </h1>
-          <p className="text-xs sm:text-sm text-stone-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
             Track renewal ratios, capital exposure, and department-level compliance metrics.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={selectedDept}
+            onChange={(e) => setSelectedDept(e.target.value)}
+            aria-label="Filter by Department"
+            className="px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B1528]/15"
+          >
+            <option value="all">All Departments</option>
+            {departments.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+
           <select
             value={timeRange}
-            onChange={(e) => setTimeRange(e.target.value as any)}
+            onChange={(e) => setTimeRange(e.target.value as 'Quarter' | 'Year' | 'All')}
             aria-label="Filter by Time Horizon"
-            className="px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white text-stone-700 font-medium cursor-pointer"
+            className="px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B1528]/15"
           >
             <option value="Quarter">This Quarter</option>
             <option value="Year">Fiscal Year 2026</option>
@@ -92,7 +95,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
           <button
             onClick={onExportReport}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg bg-[#243029] hover:bg-[#1A231E] text-white shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-xl bg-[#0B1528] hover:bg-[#16243D] text-white shadow-xs transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             <span>Export Report</span>
@@ -102,137 +105,167 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
       {/* 2. Top Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
-          <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">
-            Renewal Success Rate
-          </span>
-          <div className="font-serif text-4xl font-bold text-emerald-800 mt-2">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              Renewal Success Rate
+            </span>
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          </div>
+          <div className="font-serif text-4xl font-bold text-[#0F172A] mt-2 tabular-nums">
             {renewalRate}%
           </div>
-          <p className="text-xs text-stone-500 mt-1">+4.2% vs previous period</p>
+          <p className="text-xs text-emerald-700 font-medium mt-1">+4.2% vs previous period</p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
-          <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">
-            Total Contract Value
-          </span>
-          <div className="font-serif text-4xl font-bold text-stone-900 mt-2">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              Total Contract Value
+            </span>
+            <BarChart3 className="w-4 h-4 text-blue-600" />
+          </div>
+          <div className="font-serif text-4xl font-bold text-[#0F172A] mt-2 tabular-nums">
             {formatCurrency(totalValue, 'INR')}
           </div>
-          <p className="text-xs text-stone-500 mt-1">Across active agreements</p>
+          <p className="text-xs text-slate-500 mt-1">Across active agreements</p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
-          <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">
-            Critical Risk Exposure
-          </span>
-          <div className="font-serif text-4xl font-bold text-rose-700 mt-2">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              Critical Risk Exposure
+            </span>
+            <AlertTriangle className="w-4 h-4 text-rose-600" />
+          </div>
+          <div className="font-serif text-4xl font-bold text-rose-600 mt-2 tabular-nums">
             {criticalCount} Contracts
           </div>
-          <p className="text-xs text-rose-600 mt-1">Expiring within 7 days</p>
+          <p className="text-xs text-rose-600/90 font-medium mt-1">Expiring within 7 days</p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
-          <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">
-            Active Portfolio Size
-          </span>
-          <div className="font-serif text-4xl font-bold text-stone-900 mt-2">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              Active Portfolio Size
+            </span>
+            <Building2 className="w-4 h-4 text-indigo-600" />
+          </div>
+          <div className="font-serif text-4xl font-bold text-[#0F172A] mt-2 tabular-nums">
             {totalContracts}
           </div>
-          <p className="text-xs text-stone-500 mt-1">{activeContracts} currently active</p>
+          <p className="text-xs text-slate-500 mt-1">{activeContracts} currently active</p>
         </div>
       </div>
 
       {/* 3. Charts & Distributions */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Risk Distribution Breakdown */}
-        <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-            <h3 className="font-serif text-xl font-bold text-stone-900">
-              Expiry Risk Distribution
-            </h3>
-            <span className="text-xs text-stone-400">Total: {totalContracts}</span>
+        <div className="lg:col-span-6 bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div>
+              <h3 className="font-serif text-2xl font-bold text-[#0F172A]">
+                Expiry Risk Distribution
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Real-time portfolio expiry risk horizon telemetry
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg tabular-nums">
+              Total: {totalContracts}
+            </span>
           </div>
 
-          <div className="space-y-4">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                <span className="text-rose-700">Critical Risk (0–7 Days)</span>
-                <span>{criticalCount} ({Math.round((criticalCount / (totalContracts || 1)) * 100)}%)</span>
-              </div>
-              <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden">
-                <div
-                  style={{ width: `${(criticalCount / (totalContracts || 1)) * 100}%` }}
-                  className="h-full bg-rose-500 rounded-full"
-                ></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                <span className="text-amber-700">High Risk (8–30 Days)</span>
-                <span>{highCount} ({Math.round((highCount / (totalContracts || 1)) * 100)}%)</span>
-              </div>
-              <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden">
-                <div
-                  style={{ width: `${(highCount / (totalContracts || 1)) * 100}%` }}
-                  className="h-full bg-amber-500 rounded-full"
-                ></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                <span className="text-yellow-700">Medium Risk (31–90 Days)</span>
-                <span>{mediumCount} ({Math.round((mediumCount / (totalContracts || 1)) * 100)}%)</span>
-              </div>
-              <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden">
-                <div
-                  style={{ width: `${(mediumCount / (totalContracts || 1)) * 100}%` }}
-                  className="h-full bg-yellow-400 rounded-full"
-                ></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                <span className="text-emerald-700">Safe Horizon (90+ Days)</span>
-                <span>{safeCount} ({Math.round((safeCount / (totalContracts || 1)) * 100)}%)</span>
-              </div>
-              <div className="w-full h-3 rounded-full bg-stone-100 overflow-hidden">
-                <div
-                  style={{ width: `${(safeCount / (totalContracts || 1)) * 100}%` }}
-                  className="h-full bg-emerald-500 rounded-full"
-                ></div>
-              </div>
-            </div>
+          <div className="space-y-5">
+            {[
+              {
+                label: 'Critical Risk (0–7 Days)',
+                count: criticalCount,
+                textColor: 'text-rose-700',
+                barColor: 'bg-rose-500',
+              },
+              {
+                label: 'High Risk (8–30 Days)',
+                count: highCount,
+                textColor: 'text-orange-700',
+                barColor: 'bg-orange-500',
+              },
+              {
+                label: 'Medium Risk (31–90 Days)',
+                count: mediumCount,
+                textColor: 'text-amber-700',
+                barColor: 'bg-amber-400',
+              },
+              {
+                label: 'Safe Horizon (90+ Days)',
+                count: safeCount,
+                textColor: 'text-emerald-700',
+                barColor: 'bg-emerald-500',
+              },
+            ].map((row) => {
+              const pct = Math.round((row.count / (totalContracts || 1)) * 100);
+              return (
+                <div key={row.label}>
+                  <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span className={row.textColor}>{row.label}</span>
+                    <span className="text-slate-900 tabular-nums">
+                      {row.count} ({pct}%)
+                    </span>
+                  </div>
+                  <div className="w-full h-3.5 rounded-full bg-slate-100 border border-slate-200/70 overflow-hidden">
+                    <div
+                      style={{ width: `${pct}%` }}
+                      className={`h-full ${row.barColor} rounded-full transition-all duration-500`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* Department Capital Allocation */}
-        <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-            <h3 className="font-serif text-xl font-bold text-stone-900">
-              Department Budget Allocation
-            </h3>
-            <span className="text-xs text-stone-400">By Contract Value</span>
+        <div className="lg:col-span-6 bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div>
+              <h3 className="font-serif text-2xl font-bold text-[#0F172A]">
+                Department Budget Allocation
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Contract capital distributed across enterprise units
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-slate-500">By Contract Value</span>
           </div>
 
-          <div className="space-y-3">
-            {deptBreakdown.map((item) => (
-              <div
-                key={item.name}
-                className="p-3 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-between text-xs"
-              >
-                <div>
-                  <div className="font-semibold text-stone-900">{item.name}</div>
-                  <div className="text-[11px] text-stone-400 mt-0.5">{item.count} contracts</div>
+          <div className="space-y-3.5">
+            {deptBreakdown.map((item) => {
+              const barWidth = Math.max(6, Math.round((item.value / maxDeptValue) * 100));
+              return (
+                <div
+                  key={item.name}
+                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-bold text-slate-900">{item.name}</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                        {item.count} contracts
+                      </div>
+                    </div>
+                    <div className="font-bold text-[#0B1528] text-sm tabular-nums">
+                      {formatCurrency(item.value, 'INR')}
+                    </div>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                    <div
+                      style={{ width: `${barWidth}%` }}
+                      className="h-full bg-gradient-to-r from-[#0B1528] to-[#2563EB] rounded-full"
+                    />
+                  </div>
                 </div>
-                <div className="font-bold text-stone-900">
-                  {formatCurrency(item.value, 'INR')}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

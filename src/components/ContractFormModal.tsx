@@ -354,12 +354,12 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-[#FAF8F5] w-full max-w-3xl rounded-2xl shadow-2xl border border-stone-200 overflow-hidden my-6 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-[#F8FAFC] w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6 max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="p-6 bg-white border-b border-stone-200 flex items-center justify-between">
+        <div className="p-6 bg-white border-b border-slate-200 flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase tracking-widest text-stone-500 font-semibold">
+              <span className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">
                 {contractToEdit ? 'Edit Agreement' : 'New Agreement'}
               </span>
               {autoFilledFields.size > 0 && (
@@ -369,13 +369,13 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 </span>
               )}
             </div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900 mt-0.5">
+            <h2 className="font-serif text-2xl font-bold text-slate-900 mt-0.5">
               {contractToEdit ? 'Modify Contract Details' : 'Add Contract to ContractGuard'}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -397,20 +397,20 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
           <div className="rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50/70 via-white to-stone-50 p-4 sm:p-5 shadow-xs transition-all">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#243029] text-white flex items-center justify-center shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-[#0B1528] text-white flex items-center justify-center shadow-xs">
                   <Zap className="w-4 h-4 text-emerald-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#1A231E]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#16243D]">
                       Automated Document Processing (AI Extraction)
                     </h3>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100/70 px-1.5 py-0.2 rounded border border-emerald-300">
                       Gemini 3.8 Flash
                     </span>
                   </div>
-                  <p className="text-[11px] text-stone-600 mt-0.5">
-                    Upload contract PDF to automatically extract <strong className="text-stone-900 font-bold">Expiry Date</strong> and <strong className="text-stone-900 font-bold">Renewal Terms</strong> to auto-fill form fields.
+                  <p className="text-[11px] text-slate-600 mt-0.5">
+                    Upload contract PDF to automatically extract <strong className="text-slate-900 font-bold">Expiry Date</strong> and <strong className="text-slate-900 font-bold">Renewal Terms</strong> to auto-fill form fields.
                   </p>
                 </div>
               </div>
@@ -418,7 +418,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsDocProcessingExpanded(!isDocProcessingExpanded)}
-                className="text-stone-500 hover:text-stone-800 p-1 rounded hover:bg-white/80 transition-colors"
+                className="text-slate-500 hover:text-slate-800 p-1 rounded hover:bg-white/80 transition-colors"
                 title={isDocProcessingExpanded ? 'Collapse AI Document Processor' : 'Expand AI Document Processor'}
               >
                 {isDocProcessingExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -437,8 +437,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   onDrop={handleFileDrop}
                   className={`border-2 border-dashed rounded-xl p-5 text-center transition-all bg-white/80 ${
                     dragOver
-                      ? 'border-[#243029] bg-emerald-50/40 ring-2 ring-[#243029]/20'
-                      : 'border-stone-300 hover:border-emerald-700'
+                      ? 'border-[#0B1528] bg-emerald-50/40 ring-2 ring-[#0B1528]/20'
+                      : 'border-slate-300 hover:border-emerald-700'
                   }`}
                 >
                   <input
@@ -456,19 +456,19 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                         <Sparkles className="w-4 h-4 text-emerald-600 absolute inset-0 m-auto animate-pulse" />
                       </div>
                       <div className="text-center">
-                        <p className="text-xs font-bold text-stone-900">{processingStatus}</p>
-                        <p className="text-[11px] text-stone-500 mt-0.5">
+                        <p className="text-xs font-bold text-slate-900">{processingStatus}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
                           Parsing contract legal language, clause conditions, and milestone dates...
                         </p>
                       </div>
                     </div>
                   ) : (
                     <div>
-                      <UploadCloud className="w-8 h-8 text-stone-400 mx-auto mb-2" />
-                      <p className="text-xs font-semibold text-stone-800">
+                      <UploadCloud className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                      <p className="text-xs font-semibold text-slate-800">
                         Drag and drop your contract PDF here, or select an option below:
                       </p>
-                      <p className="text-[11px] text-stone-500 mt-0.5">
+                      <p className="text-[11px] text-slate-500 mt-0.5">
                         Supported: PDF, DOCX, Scanned Physical Images (Up to 25MB)
                       </p>
 
@@ -476,7 +476,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="px-3.5 py-1.5 rounded-lg bg-[#243029] hover:bg-[#1A231E] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#0B1528] hover:bg-[#16243D] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                         >
                           Browse Files
                         </button>
@@ -491,8 +491,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                       </div>
 
                       {/* Sample Preset Buttons for quick 1-click verification */}
-                      <div className="mt-3 pt-3 border-t border-stone-200/60">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-stone-400 block mb-1.5">
+                      <div className="mt-3 pt-3 border-t border-slate-200/60">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1.5">
                           Or test with sample contract documents:
                         </span>
                         <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -501,10 +501,10 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                               key={preset.id}
                               type="button"
                               onClick={() => processContractDocument({ preset })}
-                              className="text-[11px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-medium border border-stone-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                              className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium border border-slate-200 flex items-center gap-1.5 transition-colors cursor-pointer"
                               title={preset.summary}
                             >
-                              <FileText className="w-3 h-3 text-stone-500" />
+                              <FileText className="w-3 h-3 text-slate-500" />
                               <span className="truncate max-w-[180px]">{preset.title}</span>
                             </button>
                           ))}
@@ -517,18 +517,18 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 {/* Extraction Feedback Summary */}
                 {extractedSummary && (
                   <div className="p-3.5 rounded-xl bg-white border border-emerald-300 shadow-xs space-y-2.5 animate-in fade-in duration-200">
-                    <div className="flex items-center justify-between border-b border-stone-100 pb-2">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        <span className="text-xs font-bold text-stone-900">
+                        <span className="text-xs font-bold text-slate-900">
                           AI Extraction Complete for &ldquo;{extractedSummary.fileName}&rdquo;
                         </span>
-                        <span className="text-[10px] text-stone-400">({extractedSummary.timestamp})</span>
+                        <span className="text-[10px] text-slate-400">({extractedSummary.timestamp})</span>
                       </div>
                       <button
                         type="button"
                         onClick={handleClearExtractedTerms}
-                        className="text-[10px] text-stone-500 hover:text-rose-600 underline font-medium cursor-pointer"
+                        className="text-[10px] text-slate-500 hover:text-rose-600 underline font-medium cursor-pointer"
                       >
                         Reset / Clear
                       </button>
@@ -546,20 +546,20 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                         </div>
                         <div className="text-sm font-bold text-emerald-950 mt-1">
                           {formatDate(extractedSummary.expiryDate)}
-                          <span className="text-[11px] font-normal text-stone-500 ml-2">({extractedSummary.expiryDate})</span>
+                          <span className="text-[11px] font-normal text-slate-500 ml-2">({extractedSummary.expiryDate})</span>
                         </div>
                       </div>
 
                       {/* Notice & Rollover Card */}
-                      <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-                        <div className="text-[10px] font-bold text-stone-500 uppercase flex items-center justify-between">
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <div className="text-[10px] font-bold text-slate-500 uppercase flex items-center justify-between">
                           <span>Notice &amp; Rollover</span>
-                          <span className="text-stone-400 font-mono">Auto-Filled</span>
+                          <span className="text-slate-400 font-mono">Auto-Filled</span>
                         </div>
-                        <div className="text-xs font-semibold text-stone-800 mt-1 flex items-center gap-3">
+                        <div className="text-xs font-semibold text-slate-800 mt-1 flex items-center gap-3">
                           <span>Notice: <strong>{extractedSummary.noticeDays ?? 30} days</strong></span>
                           <span>•</span>
-                          <span>Auto-Renewal: <strong className={extractedSummary.autoRenewal ? 'text-emerald-700' : 'text-stone-600'}>
+                          <span>Auto-Renewal: <strong className={extractedSummary.autoRenewal ? 'text-emerald-700' : 'text-slate-600'}>
                             {extractedSummary.autoRenewal ? 'Enabled' : 'Disabled'}
                           </strong></span>
                         </div>
@@ -575,12 +575,12 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                         </span>
                         <span className="text-amber-800 font-mono">Populated Below</span>
                       </div>
-                      <p className="text-[11px] text-stone-700 leading-relaxed italic line-clamp-3">
+                      <p className="text-[11px] text-slate-700 leading-relaxed italic line-clamp-3">
                         &ldquo;{extractedSummary.renewalTerms}&rdquo;
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1">
+                    <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
                       <span>
                         ✓ {autoFilledFields.size} form fields populated from document. You may review and make manual edits below before saving.
                       </span>
@@ -616,7 +616,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
           {/* Section 1: Basic Identifiers */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 pb-1 border-b border-stone-200 flex items-center justify-between">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-1 border-b border-slate-200 flex items-center justify-between">
               <span>1. Basic Identification</span>
               {autoFilledFields.has('name') && (
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -627,7 +627,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Contract Name *
                   </label>
                   {autoFilledFields.has('name') && (
@@ -640,14 +640,14 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="e.g. AWS Cloud Infrastructure MSA"
                   value={formData.name || ''}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('name') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('name') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Contract Number / ID *
                 </label>
                 <input
@@ -656,13 +656,13 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="e.g. AGT-AWS-2025-01"
                   value={formData.contractNumber || ''}
                   onChange={(e) => setFormData({ ...formData, contractNumber: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528]"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Contract Type
                   </label>
                   {autoFilledFields.has('type') && (
@@ -672,8 +672,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 <select
                   value={formData.type || 'Vendor Agreement'}
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] cursor-pointer ${
-                    autoFilledFields.has('type') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] cursor-pointer ${
+                    autoFilledFields.has('type') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 >
                   <option value="Vendor Agreement">Vendor Agreement</option>
@@ -691,13 +691,13 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Department
                 </label>
                 <select
                   value={formData.departmentId || ''}
                   onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] cursor-pointer"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] cursor-pointer"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -710,7 +710,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-stone-700">Description / Scope Summary</label>
+                <label className="block text-xs font-semibold text-slate-700">Description / Scope Summary</label>
                 {autoFilledFields.has('description') && (
                   <span className="text-[9px] font-bold text-emerald-700">✨ AI Populated</span>
                 )}
@@ -720,8 +720,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 placeholder="Scope of work, deliverables, and service levels..."
                 value={formData.description || ''}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                  autoFilledFields.has('description') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                  autoFilledFields.has('description') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                 }`}
               ></textarea>
             </div>
@@ -729,7 +729,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
           {/* Section 2: Counterparty & Contact */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 pb-1 border-b border-stone-200 flex items-center justify-between">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-1 border-b border-slate-200 flex items-center justify-between">
               <span>2. Counterparty &amp; Contact Information</span>
               {autoFilledFields.has('companyName') && (
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -740,7 +740,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Company / Vendor Name *
                   </label>
                   {autoFilledFields.has('companyName') && (
@@ -753,14 +753,14 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="e.g. Tata Consultancy Services Ltd"
                   value={formData.companyName || ''}
                   onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('companyName') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('companyName') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Contact Person
                 </label>
                 <input
@@ -768,12 +768,12 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="e.g. Deepak Saxena"
                   value={formData.contactPerson || ''}
                   onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Contact Email
                 </label>
                 <input
@@ -781,12 +781,12 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="vendor@company.com"
                   value={formData.contactEmail || ''}
                   onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Contact Phone
                 </label>
                 <input
@@ -794,7 +794,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   placeholder="+91 98765 43210"
                   value={formData.contactPhone || ''}
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528]"
                 />
               </div>
             </div>
@@ -804,8 +804,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
           {/* Section 3: Critical Dates, Expiry Date & Renewal Terms */}
           {/* ========================================================================= */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-1 border-b border-stone-200">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700">
+            <div className="flex items-center justify-between pb-1 border-b border-slate-200">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 3. Critical Dates, Expiry Date &amp; Renewal Terms
               </h3>
               {(autoFilledFields.has('endDate') || autoFilledFields.has('renewalTerms')) ? (
@@ -823,7 +823,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">Start Date *</label>
+                  <label className="block text-xs font-semibold text-slate-700">Start Date *</label>
                   {autoFilledFields.has('startDate') && (
                     <span className="text-[9px] font-bold text-emerald-700">✨ AI Populated</span>
                   )}
@@ -833,8 +833,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   required
                   value={formData.startDate || ''}
                   onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('startDate') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('startDate') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
@@ -842,7 +842,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
               {/* EXPIRY DATE FIELD */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-bold text-stone-900">
+                  <label className="block text-xs font-bold text-slate-900">
                     Expiry Date (End Date) *
                   </label>
                   {autoFilledFields.has('endDate') && (
@@ -863,17 +863,17 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                       renewalDate: formData.renewalDate || e.target.value,
                     })
                   }
-                  className={`w-full px-3 py-2 text-xs rounded-lg border font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
+                  className={`w-full px-3 py-2 text-xs rounded-lg border font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
                     autoFilledFields.has('endDate')
                       ? 'border-emerald-400 ring-2 ring-emerald-100 bg-emerald-50/20 text-emerald-950 font-bold'
-                      : 'border-stone-300 text-stone-900'
+                      : 'border-slate-300 text-slate-900'
                   }`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Renewal Action Date
                   </label>
                   {autoFilledFields.has('renewalDate') && (
@@ -884,15 +884,15 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   type="date"
                   value={formData.renewalDate || ''}
                   onChange={(e) => setFormData({ ...formData, renewalDate: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('renewalDate') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('renewalDate') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Notice Period (Days)
                   </label>
                   {autoFilledFields.has('noticePeriodDays') && (
@@ -906,8 +906,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   onChange={(e) =>
                     setFormData({ ...formData, noticePeriodDays: parseInt(e.target.value) || 0 })
                   }
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('noticePeriodDays') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('noticePeriodDays') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
@@ -918,9 +918,9 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   id="autoRenewal"
                   checked={formData.autoRenewal || false}
                   onChange={(e) => setFormData({ ...formData, autoRenewal: e.target.checked })}
-                  className="w-4 h-4 rounded text-[#243029] focus:ring-[#243029] cursor-pointer"
+                  className="w-4 h-4 rounded text-[#0B1528] focus:ring-[#0B1528] cursor-pointer"
                 />
-                <label htmlFor="autoRenewal" className="text-xs font-semibold text-stone-800 cursor-pointer">
+                <label htmlFor="autoRenewal" className="text-xs font-semibold text-slate-800 cursor-pointer">
                   Auto-Renewal Clause Enabled
                   {autoFilledFields.has('autoRenewal') && (
                     <span className="text-[9px] font-bold text-emerald-700 ml-1.5">✨ AI</span>
@@ -929,11 +929,11 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Status</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
                 <select
                   value={formData.status || 'Active'}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] cursor-pointer"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] cursor-pointer"
                 >
                   <option value="Draft">Draft</option>
                   <option value="Active">Active</option>
@@ -949,10 +949,10 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
             <div className="pt-2">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
-                  <label className="block text-xs font-bold text-stone-900">
+                  <label className="block text-xs font-bold text-slate-900">
                     Renewal Terms &amp; Conditions
                   </label>
-                  <span className="text-[10px] text-stone-500 font-normal">
+                  <span className="text-[10px] text-slate-500 font-normal">
                     (Auto-renewal rules, extension mechanics, notice window, CPI caps)
                   </span>
                 </div>
@@ -968,18 +968,18 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 placeholder="e.g. Agreement automatically renews for successive 12-month periods unless written notice of non-renewal is provided at least 60 calendar days prior to the Expiry Date. Renewal fee adjustments capped at 5% CPI per annum."
                 value={formData.renewalTerms || ''}
                 onChange={(e) => setFormData({ ...formData, renewalTerms: e.target.value })}
-                className={`w-full px-3 py-2.5 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
+                className={`w-full px-3 py-2.5 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
                   autoFilledFields.has('renewalTerms')
-                    ? 'border-emerald-400 ring-2 ring-emerald-100 bg-emerald-50/20 text-stone-900 font-medium'
-                    : 'border-stone-300 text-stone-900'
+                    ? 'border-emerald-400 ring-2 ring-emerald-100 bg-emerald-50/20 text-slate-900 font-medium'
+                    : 'border-slate-300 text-slate-900'
                 }`}
               ></textarea>
-              <p className="text-[11px] text-stone-500 mt-1 flex items-center justify-between">
+              <p className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
                 <span>
                   Extracted automatically from uploaded contract PDFs using Gemini document processing.
                 </span>
                 {formData.renewalTerms && (
-                  <span className="text-[10px] text-stone-400">
+                  <span className="text-[10px] text-slate-400">
                     {formData.renewalTerms.length} characters
                   </span>
                 )}
@@ -989,7 +989,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
           {/* Section 4: Financial Terms */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 pb-1 border-b border-stone-200 flex items-center justify-between">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-1 border-b border-slate-200 flex items-center justify-between">
               <span>4. Financial Terms &amp; Currency</span>
               {autoFilledFields.has('contractValue') && (
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -1000,7 +1000,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Contract Value
                   </label>
                   {autoFilledFields.has('contractValue') && (
@@ -1014,15 +1014,15 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   onChange={(e) =>
                     setFormData({ ...formData, contractValue: parseFloat(e.target.value) || 0 })
                   }
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] ${
-                    autoFilledFields.has('contractValue') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] ${
+                    autoFilledFields.has('contractValue') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">Currency</label>
+                  <label className="block text-xs font-semibold text-slate-700">Currency</label>
                   {autoFilledFields.has('currency') && (
                     <span className="text-[9px] font-bold text-emerald-700">✨ AI Populated</span>
                   )}
@@ -1030,8 +1030,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                 <select
                   value={formData.currency || 'INR'}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value as any })}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] cursor-pointer ${
-                    autoFilledFields.has('currency') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] cursor-pointer ${
+                    autoFilledFields.has('currency') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 >
                   <option value="INR">INR (₹)</option>
@@ -1043,7 +1043,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-stone-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Payment Frequency
                   </label>
                   {autoFilledFields.has('paymentFrequency') && (
@@ -1055,8 +1055,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                   onChange={(e) =>
                     setFormData({ ...formData, paymentFrequency: e.target.value as any })
                   }
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#243029] cursor-pointer ${
-                    autoFilledFields.has('paymentFrequency') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-stone-300'
+                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1528] cursor-pointer ${
+                    autoFilledFields.has('paymentFrequency') ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-300'
                   }`}
                 >
                   <option value="Monthly">Monthly</option>
@@ -1072,8 +1072,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
 
           {/* Section 5: Custom Metadata Fields */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between pb-1 border-b border-stone-200">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700">
+            <div className="flex items-center justify-between pb-1 border-b border-slate-200">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 5. Custom Metadata Fields
               </h3>
               <button
@@ -1097,7 +1097,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                     next[idx].label = e.target.value;
                     setFormData({ ...formData, customFields: next });
                   }}
-                  className="w-1/3 px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-white"
+                  className="w-1/3 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"
                 />
                 <input
                   type="text"
@@ -1108,7 +1108,7 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
                     next[idx].value = e.target.value;
                     setFormData({ ...formData, customFields: next });
                   }}
-                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-white"
+                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"
                 />
                 <button
                   type="button"
@@ -1123,8 +1123,8 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
           </div>
 
           {/* Footer Save Actions */}
-          <div className="pt-4 border-t border-stone-200 flex items-center justify-between">
-            <div className="text-[11px] text-stone-500">
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <div className="text-[11px] text-slate-500">
               {autoFilledFields.size > 0 && (
                 <span className="flex items-center gap-1 text-emerald-700 font-semibold">
                   <Check className="w-3.5 h-3.5" />
@@ -1137,13 +1137,13 @@ export const ContractFormModal: React.FC<ContractFormModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 {t.cancel}
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#243029] hover:bg-[#1A231E] text-white rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#0B1528] hover:bg-[#16243D] text-white rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
               >
                 <span>{contractToEdit ? 'Save Changes' : 'Create Contract'}</span>
               </button>

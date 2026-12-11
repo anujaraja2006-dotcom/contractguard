@@ -64,7 +64,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
 
         <button
           onClick={onNavigateToCalendar}
-          className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#0B1528] bg-white border border-[#D5CEC5] hover:bg-stone-50 rounded-lg shadow-xs transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#0B1528] bg-white border border-[#CBD5E1] hover:bg-slate-50 rounded-lg shadow-xs transition-colors cursor-pointer"
         >
           <Calendar className="w-3.5 h-3.5 text-[#C84B31]" />
           <span>View on Renewal Calendar →</span>
@@ -116,7 +116,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
           className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
             escalationStatusFilter === 'all'
               ? 'bg-[#0B1528] text-white'
-              : 'bg-white border border-[#D5CEC5] text-slate-700 hover:bg-stone-50'
+              : 'bg-white border border-[#CBD5E1] text-slate-700 hover:bg-slate-50'
           }`}
         >
           All Escalations ({contracts.filter((c) => c.riskLevel === 'Critical' || calculateDaysRemaining(c.renewalDate) <= 15).length})
@@ -126,7 +126,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
           className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
             escalationStatusFilter === 'critical'
               ? 'bg-rose-700 text-white'
-              : 'bg-white border border-[#D5CEC5] text-slate-700 hover:bg-stone-50'
+              : 'bg-white border border-[#CBD5E1] text-slate-700 hover:bg-slate-50'
           }`}
         >
           Critical Only ({contracts.filter((c) => c.riskLevel === 'Critical').length})
@@ -167,7 +167,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EDE8E1] text-xs space-y-1.5 text-slate-700">
+              <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-1.5 text-slate-700">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Department:</span>
                   <span className="font-semibold text-slate-800">{contract.departmentName}</span>
@@ -206,7 +206,7 @@ export const EscalationsView: React.FC<EscalationsViewProps> = ({
                   </button>
                   <button
                     onClick={onNavigateToCalendar}
-                    className="px-3 py-1.5 text-xs font-bold text-[#0B1528] bg-stone-100 hover:bg-stone-200 rounded-lg cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-bold text-[#0B1528] bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
                   >
                     Open on Calendar
                   </button>

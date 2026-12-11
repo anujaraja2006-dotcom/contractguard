@@ -485,7 +485,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     );
   }, [activeEventDetail, contracts]);
 
-  // Event Card Soft Colors:
+  // Event Card Soft Pastel Colors:
   // GREEN: Active / Normal
   // ORANGE: Renewal approaching
   // YELLOW: Notice period
@@ -496,50 +496,50 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     switch (dotColor) {
       case 'green':
         return {
-          bg: 'bg-emerald-50/95 hover:bg-emerald-100/90',
-          border: 'border-emerald-300',
-          text: 'text-emerald-950',
+          bg: 'bg-emerald-50 hover:bg-emerald-100/80',
+          border: 'border-emerald-200',
+          text: 'text-emerald-800',
           badge: 'bg-emerald-100 text-emerald-800',
           indicator: 'bg-emerald-500',
         };
       case 'orange':
         return {
-          bg: 'bg-orange-50/95 hover:bg-orange-100/90',
-          border: 'border-orange-300',
-          text: 'text-orange-950',
+          bg: 'bg-orange-50 hover:bg-orange-100/80',
+          border: 'border-orange-200',
+          text: 'text-orange-800',
           badge: 'bg-orange-100 text-orange-800',
           indicator: 'bg-orange-500',
         };
       case 'yellow':
         return {
-          bg: 'bg-amber-50/95 hover:bg-amber-100/90',
-          border: 'border-amber-300',
-          text: 'text-amber-950',
-          badge: 'bg-amber-100 text-amber-800',
-          indicator: 'bg-amber-500',
+          bg: 'bg-yellow-50 hover:bg-yellow-100/80',
+          border: 'border-yellow-200',
+          text: 'text-yellow-800',
+          badge: 'bg-yellow-100 text-yellow-800',
+          indicator: 'bg-yellow-500',
         };
       case 'red':
         return {
-          bg: 'bg-rose-50/95 hover:bg-rose-100/90',
-          border: 'border-rose-300',
-          text: 'text-rose-950',
+          bg: 'bg-rose-50 hover:bg-rose-100/80',
+          border: 'border-rose-200',
+          text: 'text-rose-800',
           badge: 'bg-rose-100 text-rose-800',
-          indicator: 'bg-rose-600',
+          indicator: 'bg-rose-500',
         };
       case 'blue':
         return {
-          bg: 'bg-blue-50/95 hover:bg-blue-100/90',
-          border: 'border-blue-300',
-          text: 'text-blue-950',
+          bg: 'bg-blue-50 hover:bg-blue-100/80',
+          border: 'border-blue-200',
+          text: 'text-blue-800',
           badge: 'bg-blue-100 text-blue-800',
           indicator: 'bg-blue-500',
         };
       case 'purple':
       default:
         return {
-          bg: 'bg-purple-50/95 hover:bg-purple-100/90',
-          border: 'border-purple-300',
-          text: 'text-purple-950',
+          bg: 'bg-purple-50 hover:bg-purple-100/80',
+          border: 'border-purple-200',
+          text: 'text-purple-800',
           badge: 'bg-purple-100 text-purple-800',
           indicator: 'bg-purple-500',
         };
@@ -588,102 +588,99 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   };
 
   return (
-    <div className="relative max-w-[1600px] mx-auto px-3 sm:px-6 py-4 space-y-4">
+    <div className="relative max-w-[1600px] mx-auto px-3 sm:px-6 py-6 space-y-5 text-[#0F172A]">
       {/* 1. TOP SUMMARY KPI CARDS (Compact cards above calendar) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white px-4 py-3 rounded-xl border border-[#EDE8E1] shadow-2xs flex items-center justify-between">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-500 font-medium block">
+            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold block">
               Upcoming Renewals
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#0B1528] tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold font-serif text-[#0B1528] tabular-nums">
               12
             </span>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-xs">
+          <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
             <Clock className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white px-4 py-3 rounded-xl border border-[#EDE8E1] shadow-2xs flex items-center justify-between">
+        <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-500 font-medium block">
+            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold block">
               Expiring This Week
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-amber-600 tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold font-serif text-amber-600 tabular-nums">
               4
             </span>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">
+          <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
             <AlertCircle className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white px-4 py-3 rounded-xl border border-[#EDE8E1] shadow-2xs flex items-center justify-between">
+        <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-500 font-medium block">
+            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold block">
               Expired
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-rose-600 tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold font-serif text-rose-600 tabular-nums">
               2
             </span>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs">
+          <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center">
             <ShieldAlert className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white px-4 py-3 rounded-xl border border-[#EDE8E1] shadow-2xs flex items-center justify-between">
+        <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-500 font-medium block">
+            <span className="text-[11px] uppercase tracking-wider text-slate-500 font-bold block">
               Pending Actions
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#C84B31] tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold font-serif text-[#0B1528] tabular-nums">
               6
             </span>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-red-50 text-[#C84B31] flex items-center justify-center font-bold text-xs">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
             <FileCheck className="w-4 h-4" />
           </div>
         </div>
       </div>
 
       {/* 2. TOP TOOLBAR with Live Time, Multi-Year Controls & Ordered View Selector */}
-      <div className="bg-white p-3.5 rounded-xl border border-[#EDE8E1] shadow-2xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
         {/* Left Side: Today, < Previous, > Next + LIVE TIME WIDGET */}
         <div className="flex items-center flex-wrap gap-2.5">
           <button
             onClick={handleGoToToday}
-            className="px-3.5 py-1.5 text-xs font-bold text-[#0B1528] bg-[#FAF8F5] border border-[#D5CEC5] hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 text-xs font-bold text-[#0B1528] bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
           >
             Today
           </button>
-          <div className="flex items-center bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg p-0.5">
+          <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-0.5">
             <button
               onClick={handlePrev}
               aria-label="Previous time window"
-              className="p-1 text-slate-600 hover:text-black hover:bg-white rounded transition-colors cursor-pointer"
+              className="p-1 text-slate-600 hover:text-[#0B1528] hover:bg-white rounded-lg transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
               aria-label="Next time window"
-              className="p-1 text-slate-600 hover:text-black hover:bg-white rounded transition-colors cursor-pointer"
+              className="p-1 text-slate-600 hover:text-[#0B1528] hover:bg-white rounded-lg transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* REAL-TIME LIVE TIME DISPLAY */}
-          <div className="flex items-center gap-2 bg-[#0B1528] text-white px-2.5 py-1 rounded-lg text-xs font-mono shadow-xs border border-slate-700/80">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">LIVE</span>
+          <div className="flex items-center gap-2 bg-[#0B1528] text-white px-3 py-1.5 rounded-xl text-xs font-mono shadow-xs border border-slate-800">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">LIVE</span>
             <span className="font-bold tabular-nums text-white text-xs">{liveTimeString}</span>
-            <span className="text-slate-400 text-[10px] hidden md:inline">|</span>
+            <span className="text-slate-600 text-[10px] hidden md:inline">|</span>
             <span className="text-slate-300 text-[11px] font-sans hidden md:inline">{liveDateString}</span>
           </div>
         </div>
@@ -691,7 +688,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         {/* Centre: Active Month & Year Title with Multi-Year Jump Selector */}
         <div className="flex flex-col items-center justify-center">
           <div className="flex items-center gap-2">
-            <span className="font-extrabold text-base sm:text-lg text-[#0B1528] tracking-tight">
+            <span className="font-serif font-bold text-lg sm:text-xl text-[#0B1528] tracking-tight">
               {viewType === 'Year' ? `Yearly Horizon` : `${monthNames[currentMonth]}`}
             </span>
 
@@ -699,31 +696,31 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <div className="relative">
               <button
                 onClick={() => setIsYearDropdownOpen(!isYearDropdownOpen)}
-                className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-[#FAF8F5] border border-[#D5CEC5] hover:bg-stone-100 text-slate-800 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                className="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-slate-50 border border-slate-200 hover:border-slate-300 text-[#0B1528] flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                 title="Select from Previous, Current and Upcoming Years"
               >
                 <span>{currentYear}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
               {isYearDropdownOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-9 z-40 w-72 bg-white rounded-xl border border-[#EDE8E1] shadow-2xl p-3 text-xs animate-in fade-in duration-100">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#EDE8E1]">
+                <div className="absolute left-1/2 -translate-x-1/2 top-9 z-40 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3.5 text-xs animate-in fade-in duration-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                     <span className="font-bold text-[#0B1528] uppercase text-[10px] tracking-wider">
                       Select Calendar Year
                     </span>
                     <button
                       onClick={() => setIsYearDropdownOpen(false)}
-                      className="text-slate-400 hover:text-black p-0.5"
+                      className="text-slate-400 hover:text-[#0B1528] p-0.5 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
                   {/* Section 1: Previous Years */}
-                  <div className="mt-2 space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
-                      ⏪ Previous Years (Archived)
+                  <div className="mt-2.5 space-y-1">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block font-mono">
+                      Previous Years (Archived)
                     </span>
                     <div className="grid grid-cols-4 gap-1">
                       {previousYears.map((yr) => (
@@ -733,10 +730,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             setCurrentYear(yr);
                             setIsYearDropdownOpen(false);
                           }}
-                          className={`py-1 text-center font-mono rounded font-medium transition-colors cursor-pointer ${
+                          className={`py-1 text-center font-mono rounded-lg font-medium transition-colors cursor-pointer ${
                             currentYear === yr
                               ? 'bg-[#0B1528] text-white font-bold'
-                              : 'bg-stone-50 hover:bg-stone-100 text-slate-700'
+                              : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                           }`}
                         >
                           {yr}
@@ -748,28 +745,27 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   {/* Section 2: Current Year */}
                   <div className="mt-2.5 space-y-1">
                     <span className="text-[10px] font-bold text-[#C84B31] uppercase tracking-wider block font-mono">
-                      🌟 Current Year (Active Execution)
+                      Current Year (Active Execution)
                     </span>
                     <button
                       onClick={() => {
                         setCurrentYear(systemCurrentYear);
                         setIsYearDropdownOpen(false);
                       }}
-                      className={`w-full py-1.5 text-center font-mono rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                      className={`w-full py-1.5 text-center font-mono rounded-xl font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                         currentYear === systemCurrentYear
                           ? 'bg-[#C84B31] text-white shadow-xs'
-                          : 'bg-red-50 hover:bg-red-100 text-[#C84B31] border border-red-200'
+                          : 'bg-rose-50 hover:bg-rose-100 text-[#C84B31] border border-rose-200'
                       }`}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping" />
                       {systemCurrentYear} (Active Year)
                     </button>
                   </div>
 
                   {/* Section 3: Upcoming Years */}
                   <div className="mt-2.5 space-y-1">
-                    <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block font-mono">
-                      ⏩ Upcoming Years (Future Pipeline)
+                    <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block font-mono">
+                      Upcoming Years (Future Pipeline)
                     </span>
                     <div className="grid grid-cols-3 gap-1">
                       {upcomingYears.map((yr) => (
@@ -779,10 +775,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             setCurrentYear(yr);
                             setIsYearDropdownOpen(false);
                           }}
-                          className={`py-1 text-center font-mono rounded font-medium transition-colors cursor-pointer ${
+                          className={`py-1 text-center font-mono rounded-lg font-medium transition-colors cursor-pointer ${
                             currentYear === yr
-                              ? 'bg-blue-600 text-white font-bold'
-                              : 'bg-stone-50 hover:bg-stone-100 text-slate-700'
+                              ? 'bg-[#0B1528] text-white font-bold'
+                              : 'bg-blue-50 hover:bg-blue-100 text-blue-900'
                           }`}
                         >
                           {yr}
@@ -795,70 +791,69 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             </div>
           </div>
 
-          {/* Quick Year Navigation Switcher Strip: Previous, Current, Upcoming */}
+          {/* Quick Year Navigation Switcher Strip */}
           <div className="flex items-center gap-1 mt-1 text-[10px] font-mono select-none">
             <span className="text-slate-400 mr-0.5">Years:</span>
             <button
               onClick={() => setCurrentYear(2025)}
-              className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
                 currentYear === 2025
-                  ? 'bg-slate-700 text-white font-bold'
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-stone-100'
+                  ? 'bg-[#0B1528] text-white font-bold'
+                  : 'text-slate-500 hover:text-[#0B1528] hover:bg-slate-100'
               }`}
             >
               2025
             </button>
             <button
               onClick={() => setCurrentYear(2026)}
-              className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
                 currentYear === 2026
                   ? 'bg-[#C84B31] text-white font-bold shadow-2xs'
-                  : 'text-[#C84B31] hover:bg-red-50 font-bold'
+                  : 'text-[#C84B31] hover:bg-rose-50 font-bold'
               }`}
             >
               ★ 2026
             </button>
             <button
               onClick={() => setCurrentYear(2027)}
-              className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
                 currentYear === 2027
-                  ? 'bg-blue-600 text-white font-bold'
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-stone-100'
+                  ? 'bg-[#0B1528] text-white font-bold'
+                  : 'text-slate-500 hover:text-[#0B1528] hover:bg-slate-100'
               }`}
             >
               2027
             </button>
             <button
               onClick={() => setCurrentYear(2028)}
-              className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
                 currentYear === 2028
-                  ? 'bg-blue-600 text-white font-bold'
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-stone-100'
+                  ? 'bg-[#0B1528] text-white font-bold'
+                  : 'text-slate-500 hover:text-[#0B1528] hover:bg-slate-100'
               }`}
             >
               2028
             </button>
             <button
               onClick={() => setViewType('Year')}
-              className="text-[#C84B31] hover:underline font-bold ml-1 cursor-pointer"
+              className="text-blue-700 hover:text-[#0B1528] hover:underline font-bold ml-1 cursor-pointer"
             >
               All Years →
             </button>
           </div>
         </div>
 
-        {/* Right Side: View Selector (Strict Order: YEAR -> MONTH -> WEEK -> DAY), Search, Refresh, Notifications, More */}
-        <div className="flex items-center gap-2">
-          {/* View Selector: YEAR -> MONTH -> WEEK -> DAY as specified */}
-          <div className="flex items-center bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg p-0.5 text-xs font-semibold">
+        {/* Right Side: View Selector (YEAR -> MONTH -> WEEK -> DAY), Search, Refresh, Notifications, More */}
+        <div className="flex items-center flex-wrap gap-2">
+          <div className="flex items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 text-xs font-semibold">
             {(['Year', 'Month', 'Week', 'Day'] as const).map((mode) => (
               <button
                 key={mode}
                 onClick={() => setViewType(mode)}
-                className={`px-2.5 sm:px-3 py-1 rounded-md transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg transition-all cursor-pointer ${
                   viewType === mode
-                    ? 'bg-white text-[#0B1528] shadow-2xs font-bold'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-[#0B1528] text-white shadow-2xs font-bold'
+                    : 'text-slate-600 hover:text-[#0B1528]'
                 }`}
               >
                 {mode.toUpperCase()}
@@ -871,24 +866,24 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Search contracts"
-              className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                 isSearchOpen || searchQuery
                   ? 'bg-[#0B1528] text-white border-[#0B1528]'
-                  : 'bg-[#FAF8F5] border-[#D5CEC5] text-slate-700 hover:bg-stone-100'
+                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
               <Search className="w-4 h-4" />
             </button>
 
             {isSearchOpen && (
-              <div className="absolute right-0 top-11 z-30 w-72 bg-white p-2 rounded-xl border border-[#EDE8E1] shadow-lg">
+              <div className="absolute right-0 top-11 z-30 w-72 bg-white p-2.5 rounded-xl border border-slate-200 shadow-lg">
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search contract name, owner..."
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                  className="w-full px-3 py-1.5 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-lg text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#0B1528]"
                 />
               </div>
             )}
@@ -898,7 +893,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           <button
             onClick={handleRefresh}
             aria-label="Refresh calendar"
-            className="p-2 rounded-lg bg-[#FAF8F5] border border-[#D5CEC5] text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#C84B31]' : ''}`} />
           </button>
@@ -910,19 +905,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               setTimeout(() => setNotificationMsg(null), 3500);
             }}
             aria-label="Notifications"
-            className="p-2 rounded-lg bg-[#FAF8F5] border border-[#D5CEC5] text-slate-700 hover:bg-stone-100 transition-colors relative cursor-pointer"
+            className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors relative cursor-pointer"
           >
             <BellRing className="w-4 h-4" />
-            <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-1.5 right-1.5 ring-1 ring-white" />
+            <span className="w-2 h-2 rounded-full bg-rose-600 absolute top-1.5 right-1.5 ring-1 ring-white" />
           </button>
 
           {/* + Add Event CTA Button */}
           <button
             onClick={() => setIsAddEventModalOpen(true)}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#B33D25] rounded-lg shadow-2xs transition-colors cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#b03e26] rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>+ Event</span>
+            <span>Add Event</span>
           </button>
 
           {/* More Options Dropdown */}
@@ -930,19 +925,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <button
               onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
               aria-label="More options"
-              className="p-2 rounded-lg bg-[#FAF8F5] border border-[#D5CEC5] text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
             >
               <MoreHorizontal className="w-4 h-4" />
             </button>
 
             {isMoreMenuOpen && (
-              <div className="absolute right-0 top-11 z-30 w-48 bg-white py-1 rounded-xl border border-[#EDE8E1] shadow-xl text-xs font-medium">
+              <div className="absolute right-0 top-11 z-30 w-48 bg-white py-1.5 rounded-xl border border-slate-200 shadow-xl text-xs font-medium">
                 <button
                   onClick={() => {
                     setIsAddEventModalOpen(true);
                     setIsMoreMenuOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left hover:bg-stone-50 flex items-center gap-2 text-slate-700"
+                  className="w-full px-4 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-[#0F172A] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 text-[#C84B31]" />
                   <span>Schedule Activity</span>
@@ -952,7 +947,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     window.print();
                     setIsMoreMenuOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left hover:bg-stone-50 text-slate-700"
+                  className="w-full px-4 py-2 text-left hover:bg-slate-50 text-[#0F172A] cursor-pointer"
                 >
                   Print Week View
                 </button>
@@ -961,19 +956,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     setViewType('Month');
                     setIsMoreMenuOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left hover:bg-stone-50 text-slate-700"
+                  className="w-full px-4 py-2 text-left hover:bg-slate-50 text-[#0F172A] cursor-pointer"
                 >
                   Switch to Month
                 </button>
-                <div className="my-1 border-t border-slate-100" />
+                <div className="my-1 border-t border-slate-200" />
                 <button
                   onClick={() => {
                     setIsFastApiModalOpen(true);
                     setIsMoreMenuOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left hover:bg-stone-50 flex items-center gap-2 text-[#0B1528] font-bold"
+                  className="w-full px-4 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-[#0B1528] font-bold cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#C84B31]" />
+                  <FileText className="w-3.5 h-3.5 text-blue-600" />
                   <span>FastAPI Architecture</span>
                 </button>
               </div>
@@ -984,12 +979,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* Notification Toast Bar if triggered */}
       {notificationMsg && (
-        <div className="p-3 rounded-xl bg-[#0B1528] text-white text-xs font-medium flex items-center justify-between shadow-md">
+        <div className="p-3.5 rounded-xl bg-[#0B1528] text-white text-xs font-medium flex items-center justify-between shadow-md border border-slate-800">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{notificationMsg}</span>
           </div>
-          <button onClick={() => setNotificationMsg(null)} className="text-slate-400 hover:text-white">
+          <button onClick={() => setNotificationMsg(null)} className="text-slate-400 hover:text-white cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -1004,9 +999,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         onSelectFilter={setLegendFilter}
       />
 
-      {/* 4. CALENDAR FILTERS (Compact filters: All Contracts, All Categories, All Owners, All Status) */}
-      <div className="bg-white p-3 rounded-xl border border-[#EDE8E1] shadow-2xs flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 pr-1">
+      {/* 4. CALENDAR FILTERS */}
+      <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 pr-1">
           Filters:
         </span>
 
@@ -1015,7 +1010,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           value={selectedContractFilter}
           onChange={(e) => setSelectedContractFilter(e.target.value)}
           aria-label="Filter contracts"
-          className="px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg text-slate-800 font-medium focus:outline-none focus:border-[#0B1528] cursor-pointer"
+          className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[#0F172A] font-semibold focus:outline-none focus:border-[#0B1528] cursor-pointer"
         >
           <option value="all">All Contracts</option>
           {contracts.slice(0, 10).map((c) => (
@@ -1030,7 +1025,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
           aria-label="Filter category"
-          className="px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg text-slate-800 font-medium focus:outline-none focus:border-[#0B1528] cursor-pointer"
+          className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[#0F172A] font-semibold focus:outline-none focus:border-[#0B1528] cursor-pointer"
         >
           <option value="all">All Categories</option>
           <option value="Vendor">Vendor</option>
@@ -1047,7 +1042,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           value={selectedOwner}
           onChange={(e) => setSelectedOwner(e.target.value)}
           aria-label="Filter contract owner"
-          className="px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg text-slate-800 font-medium focus:outline-none focus:border-[#0B1528] cursor-pointer"
+          className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[#0F172A] font-semibold focus:outline-none focus:border-[#0B1528] cursor-pointer"
         >
           <option value="all">All Owners</option>
           <option value="Anuja">Anuja (Logged-in User)</option>
@@ -1062,7 +1057,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
           aria-label="Filter status"
-          className="px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg text-slate-800 font-medium focus:outline-none focus:border-[#0B1528] cursor-pointer"
+          className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[#0F172A] font-semibold focus:outline-none focus:border-[#0B1528] cursor-pointer"
         >
           <option value="all">All Status</option>
           <option value="Active">Active</option>
@@ -1074,13 +1069,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
         {/* Active Legend Filter Badge */}
         {legendFilter && (
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B1528] text-white font-mono text-[11px] shadow-2xs animate-in fade-in">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#0B1528] text-white font-mono text-[11px] shadow-2xs animate-in fade-in">
             <span className={`w-2 h-2 rounded-full ${legendFilter.colorClass}`} />
             <span className="text-slate-300 text-[10px] uppercase font-bold">Legend:</span>
             <span className="font-bold">{legendFilter.label}</span>
             <button
               onClick={() => setLegendFilter(null)}
-              className="ml-1 hover:text-rose-300 cursor-pointer p-0.5 rounded"
+              className="ml-1 hover:text-white cursor-pointer p-0.5 rounded"
               title="Clear legend filter"
               aria-label="Clear legend filter"
             >
@@ -1106,7 +1101,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               if (onSelectCategoryFilter) onSelectCategoryFilter('all');
               if (onSelectWorkspaceFilter) onSelectWorkspaceFilter('all');
             }}
-            className="text-[11px] font-bold text-[#C84B31] hover:underline px-2 cursor-pointer"
+            className="text-[11px] font-bold text-[#C84B31] hover:text-[#0B1528] hover:underline px-2 cursor-pointer"
           >
             Clear All Filters
           </button>
@@ -1116,7 +1111,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* 4. MAIN CALENDAR WORKSPACE */}
       <div className="flex items-start gap-4">
         {/* Calendar View Area */}
-        <div className="flex-1 bg-white rounded-2xl border border-[#EDE8E1] shadow-xs overflow-hidden">
+        <div className="flex-1 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           {/* ======================================================== */}
           {/* WEEK VIEW (PRIMARY VISUAL REFERENCE)                     */}
           {/* ======================================================== */}
@@ -1124,9 +1119,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <div className="overflow-x-auto">
               <div className="min-w-[800px]">
                 {/* Horizontal Day Columns Header */}
-                <div className="grid grid-cols-[64px_repeat(7,1fr)] border-b border-[#EDE8E1] bg-[#FAF8F5]">
+                <div className="grid grid-cols-[64px_repeat(7,1fr)] border-b border-slate-200 bg-slate-50">
                   {/* Empty top-left time header */}
-                  <div className="p-3 border-r border-[#EDE8E1] text-[10px] font-mono text-slate-400 font-semibold flex items-center justify-center">
+                  <div className="p-3 border-r border-slate-200 text-[10px] font-mono text-slate-400 font-semibold flex items-center justify-center">
                     GMT+5:30
                   </div>
 
@@ -1137,8 +1132,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       <div
                         key={d.name}
                         onClick={() => setSelectedDayNumber(d.dayNum)}
-                        className={`p-3 text-center border-r border-[#EDE8E1] last:border-r-0 cursor-pointer transition-colors ${
-                          isToday ? 'bg-white font-bold' : 'hover:bg-white/60'
+                        className={`p-3 text-center border-r border-slate-200 last:border-r-0 cursor-pointer transition-colors ${
+                          isToday ? 'bg-blue-50/50 font-bold' : 'hover:bg-slate-100/70'
                         }`}
                       >
                         <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -1148,10 +1143,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           <span
                             className={`w-7 h-7 text-sm font-extrabold flex items-center justify-center rounded-full tabular-nums ${
                               isToday
-                                ? 'ring-2 ring-[#C84B31] text-[#C84B31] shadow-xs font-black'
+                                ? 'ring-2 ring-[#C84B31] bg-[#C84B31] text-white shadow-xs font-black'
                                 : selectedDayNumber === d.dayNum
                                 ? 'bg-[#0B1528] text-white'
-                                : 'text-slate-800'
+                                : 'text-[#0B1528]'
                             }`}
                           >
                             {d.dayNum}
@@ -1163,13 +1158,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 </div>
 
                 {/* Vertical Time Slots Grid (8 AM to 6 PM) */}
-                <div className="grid grid-cols-[64px_repeat(7,1fr)] relative">
+                <div className="grid grid-cols-[64px_repeat(7,1fr)] relative bg-white">
                   {/* Column 1: Time Labels */}
-                  <div className="border-r border-[#EDE8E1] bg-[#FAF8F5]/60 select-none">
+                  <div className="border-r border-slate-200 bg-slate-50/60 select-none">
                     {timeSlots.map((slot) => (
                       <div
                         key={slot.hour}
-                        className="h-20 border-b border-[#EDE8E1] pr-2 text-right text-[11px] font-mono font-medium text-slate-500 -mt-2"
+                        className="h-20 border-b border-slate-100 pr-2 text-right text-[11px] font-mono font-medium text-slate-400 -mt-2"
                       >
                         {slot.label}
                       </div>
@@ -1184,19 +1179,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     return (
                       <div
                         key={d.date}
-                        className={`relative border-r border-[#EDE8E1] last:border-r-0 h-[880px] ${
-                          isToday ? 'bg-red-50/10' : ''
+                        className={`relative border-r border-slate-200/80 last:border-r-0 h-[880px] ${
+                          isToday ? 'bg-blue-50/20' : ''
                         }`}
                       >
                         {/* Hour background lines */}
                         {timeSlots.map((slot) => (
                           <div
                             key={slot.hour}
-                            className="h-20 border-b border-[#EDE8E1]/80 pointer-events-none"
+                            className="h-20 border-b border-slate-100 pointer-events-none"
                           />
                         ))}
 
-                        {/* Live Current Time Indicator line on Today (updates in real time) */}
+                        {/* Live Current Time Indicator line on Today */}
                         {isToday && (() => {
                           const liveHourFraction = liveNow.getHours() + liveNow.getMinutes() / 60 + liveNow.getSeconds() / 3600;
                           const indicatorHour = (liveHourFraction >= 8 && liveHourFraction <= 18) ? liveHourFraction : 11.25;
@@ -1206,10 +1201,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               style={{ top: `${indicatorTopPx}px` }}
                               className="absolute left-0 right-0 z-20 pointer-events-none flex items-center"
                             >
-                              <span className="w-3 h-3 rounded-full bg-[#C84B31] -ml-1.5 shadow-md ring-2 ring-white animate-pulse" />
+                              <span className="w-3 h-3 rounded-full bg-[#C84B31] -ml-1.5 shadow-md ring-2 ring-white" />
                               <div className="h-[2px] w-full bg-[#C84B31]" />
                               <span className="absolute -top-3.5 right-1 text-[9px] font-mono font-bold text-white bg-[#C84B31] px-1.5 py-0.5 rounded shadow-xs flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                                 {liveTimeString}
                               </span>
                             </div>
@@ -1240,7 +1234,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                 top: `${topPx}px`,
                                 height: `${heightPx}px`,
                               }}
-                              className={`absolute left-1.5 right-1.5 p-2 rounded-xl border transition-all duration-150 cursor-pointer shadow-2xs z-10 flex flex-col justify-between overflow-hidden ${
+                              className={`absolute left-1.5 right-1.5 p-2 rounded-xl border animate-fade-in-up hover:scale-[1.02] hover:shadow-md transition-all duration-200 cursor-pointer shadow-2xs z-10 flex flex-col justify-between overflow-hidden ${
                                 cardStyle.bg
                               } ${cardStyle.border} ${cardStyle.text} ${
                                 isSelected ? 'ring-2 ring-[#0B1528] shadow-md scale-[1.02]' : ''
@@ -1252,7 +1246,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                     {act.contractName || act.title}
                                   </span>
                                   {act.requiresEscalation && (
-                                    <span className="text-[10px] text-rose-600 font-black animate-pulse">
+                                    <span className="text-[10px] text-rose-600 font-black">
                                       ⚠
                                     </span>
                                   )}
@@ -1262,19 +1256,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                 </div>
                                 <div className="flex items-center gap-1 mt-0.5 flex-wrap">
                                   {contractCategory && (
-                                    <span className="text-[8px] font-semibold px-1 py-0.2 rounded bg-white/70 border border-black/5 truncate max-w-[65px]">
+                                    <span className="text-[8px] font-semibold px-1 py-0.2 rounded bg-white/80 border border-slate-200/80 text-slate-700 truncate max-w-[65px]">
                                       {contractCategory.replace(' Agreement', '').replace(' Contract', '')}
                                     </span>
                                   )}
                                   {contractRisk && (
                                     <span className={`text-[8px] font-extrabold px-1 py-0.2 rounded border flex items-center gap-0.5 ${
                                       contractRisk === 'Critical'
-                                        ? 'bg-rose-100 text-rose-800 border-rose-300'
+                                        ? 'bg-rose-50 text-rose-700 border-rose-200'
                                         : contractRisk === 'High'
-                                        ? 'bg-orange-100 text-orange-800 border-orange-300'
+                                        ? 'bg-orange-50 text-orange-700 border-orange-200'
                                         : contractRisk === 'Medium'
-                                        ? 'bg-amber-100 text-amber-800 border-amber-300'
-                                        : 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                        ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                     }`}>
                                       <span className={`w-1 h-1 rounded-full ${
                                         contractRisk === 'Critical'
@@ -1291,7 +1285,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                 </div>
                               </div>
 
-                              <div className="pt-1 flex items-center justify-between text-[9px] opacity-80 border-t border-black/5">
+                              <div className="pt-1 flex items-center justify-between text-[9px] opacity-85 border-t border-black/10">
                                 <span className="font-mono font-bold">
                                   {act.time}
                                 </span>
@@ -1316,8 +1310,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           {/* MONTH VIEW                                               */}
           {/* ======================================================== */}
           {viewType === 'Month' && (
-            <div className="p-5 space-y-3">
-              <div className="grid grid-cols-7 text-center text-xs font-bold text-slate-400 uppercase tracking-wider pb-2 border-b border-[#EDE8E1]">
+            <div className="p-5 space-y-3 bg-white">
+              <div className="grid grid-cols-7 text-center text-xs font-bold text-slate-500 uppercase tracking-wider pb-2.5 border-b border-slate-200">
                 <span>Mon</span>
                 <span>Tue</span>
                 <span>Wed</span>
@@ -1327,35 +1321,42 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 <span>Sun</span>
               </div>
 
-              <div className="grid grid-cols-7 gap-2">
+              <div className="grid grid-cols-7 gap-2.5">
                 {Array.from({ length: 30 }).map((_, idx) => {
                   const dayNum = idx + 1;
                   const dateStr = `2026-09-${String(dayNum).padStart(2, '0')}`;
                   const dayEvents = eventsByDate.get(dateStr) || [];
                   const isToday = dayNum === 25;
+                  const hasImportantEvent = dayEvents.length > 0;
 
                   return (
                     <div
                       key={dayNum}
                       onClick={() => setSelectedDayNumber(dayNum)}
-                      className={`min-h-[100px] p-2 rounded-xl border flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`min-h-[104px] p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer ${
                         selectedDayNumber === dayNum
-                          ? 'border-[#0B1528] bg-slate-50 ring-1 ring-[#0B1528]'
-                          : 'border-[#EDE8E1] bg-white hover:border-slate-300'
+                          ? 'border-[#0B1528] bg-slate-50 ring-2 ring-[#0B1528]/15'
+                          : isToday
+                          ? 'border-[#C84B31] bg-rose-50/40 ring-1 ring-[#C84B31]/40'
+                          : hasImportantEvent
+                          ? 'border-slate-200 bg-white hover:border-slate-300 shadow-2xs'
+                          : 'border-slate-200/80 bg-slate-50/50 hover:bg-white hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${
+                          className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full tabular-nums ${
                             isToday
-                              ? 'ring-2 ring-[#C84B31] text-[#C84B31] font-black'
-                              : 'text-slate-800'
+                              ? 'bg-[#C84B31] text-white font-black shadow-2xs'
+                              : selectedDayNumber === dayNum
+                              ? 'bg-[#0B1528] text-white'
+                              : 'text-[#0B1528]'
                           }`}
                         >
                           {dayNum}
                         </span>
                         {dayEvents.length > 0 && (
-                          <span className="text-[10px] font-mono text-slate-400 font-bold">
+                          <span className="text-[10px] font-mono text-slate-600 bg-slate-100 border border-slate-200 px-1.5 rounded-md font-bold tabular-nums">
                             {dayEvents.length}
                           </span>
                         )}
@@ -1371,14 +1372,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                 e.stopPropagation();
                                 handleOpenEventDetail(ev);
                               }}
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-semibold truncate border ${style.bg} ${style.border} ${style.text}`}
+                              className={`px-1.5 py-0.5 rounded-md text-[10px] font-semibold truncate border ${style.bg} ${style.border} ${style.text}`}
                             >
                               {ev.contractName || ev.title}
                             </div>
                           );
                         })}
                         {dayEvents.length > 2 && (
-                          <div className="text-[9px] text-slate-400 font-bold">
+                          <div className="text-[9px] text-slate-500 font-bold">
                             +{dayEvents.length - 2} more
                           </div>
                         )}
@@ -1394,13 +1395,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           {/* DAY VIEW                                                 */}
           {/* ======================================================== */}
           {viewType === 'Day' && (
-            <div className="p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between border-b border-[#EDE8E1] pb-3 gap-2">
+            <div className="p-6 space-y-4 bg-white">
+              <div className="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3.5 gap-2">
                 <div>
-                  <h3 className="font-bold text-base text-[#0B1528] flex items-center gap-2">
+                  <h3 className="font-serif font-bold text-xl text-[#0B1528] flex items-center flex-wrap gap-2">
                     <span>Friday 25 September 2026 Timeline</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold">
                       LIVE {liveTimeString}
                     </span>
                   </h3>
@@ -1408,14 +1408,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     {eventsByDate.get('2026-09-25')?.length || 4} scheduled business activities today
                   </span>
                 </div>
-                <div className="flex items-center gap-1 bg-[#FAF8F5] border border-[#D5CEC5] px-2.5 py-1 rounded-lg text-xs font-mono">
+                <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-mono">
                   <Clock className="w-3.5 h-3.5 text-[#C84B31]" />
-                  <span className="font-bold text-slate-800">{liveTimeString}</span>
-                  <span className="text-slate-400">({liveDateString})</span>
+                  <span className="font-bold text-[#0B1528] tabular-nums">{liveTimeString}</span>
+                  <span className="text-slate-500">({liveDateString})</span>
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {[
                   { time: '9:00 AM', title: '30-Day Reminder', contract: 'Microsoft Software Licence', dot: 'orange' },
                   { time: '10:30 AM', title: 'Vendor Follow-up', contract: 'ABC Vendor Contract', dot: 'purple' },
@@ -1426,15 +1426,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-4 p-3 rounded-xl border border-[#EDE8E1] hover:bg-stone-50 transition-colors cursor-pointer"
+                    className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
                   >
-                    <span className="w-20 text-xs font-mono font-bold text-slate-600">
+                    <span className="w-20 text-xs font-mono font-bold text-slate-600 tabular-nums">
                       {item.time}
                     </span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${item.dot === 'red' ? 'bg-rose-600' : item.dot === 'orange' ? 'bg-orange-500' : 'bg-purple-500'}`} />
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                        item.dot === 'red'
+                          ? 'bg-rose-500'
+                          : item.dot === 'orange'
+                          ? 'bg-orange-500'
+                          : 'bg-purple-500'
+                      }`}
+                    />
                     <div className="flex-1">
-                      <div className="text-xs font-bold text-[#0B1528]">{item.contract}</div>
-                      <div className="text-[11px] text-slate-500">{item.title}</div>
+                      <div className="text-sm font-bold text-[#0B1528]">{item.contract}</div>
+                      <div className="text-xs text-slate-500">{item.title}</div>
                     </div>
                   </div>
                 ))}
@@ -1455,15 +1463,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             });
 
             return (
-              <div className="p-6 space-y-6">
-                {/* Year View Header with Live Time & Title */}
-                <div className="flex flex-wrap items-center justify-between border-b border-[#EDE8E1] pb-4 gap-3">
+              <div className="p-6 space-y-6 bg-white">
+                {/* Year View Header */}
+                <div className="flex flex-wrap items-center justify-between border-b border-slate-200 pb-4 gap-3">
                   <div>
-                    <div className="flex items-center gap-2.5">
-                      <h3 className="font-extrabold text-lg text-[#0B1528] tracking-tight">
-                        Multi-Year Horizon & Renewal Lifecycle
+                    <div className="flex items-center flex-wrap gap-2.5">
+                      <h3 className="font-serif font-bold text-2xl text-[#0B1528] tracking-tight">
+                        Multi-Year Horizon &amp; Renewal Lifecycle
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#C84B31]/10 text-[#C84B31] border border-[#C84B31]/30">
+                      <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">
                         All Years Overview
                       </span>
                     </div>
@@ -1473,9 +1481,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   </div>
 
                   {/* Live Clock Badge in Year View */}
-                  <div className="flex items-center gap-2 bg-[#0B1528] text-white px-3 py-1.5 rounded-xl text-xs font-mono shadow-xs border border-slate-700">
+                  <div className="flex items-center gap-2 bg-[#0B1528] text-white px-3 py-1.5 rounded-xl text-xs font-mono shadow-xs border border-slate-800">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">LIVE TIME</span>
+                    <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">LIVE TIME</span>
                     <span className="font-bold text-white tabular-nums">{liveTimeString}</span>
                   </div>
                 </div>
@@ -1490,21 +1498,21 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     }}
                     className={`p-4 rounded-xl border transition-all cursor-pointer ${
                       currentYear < 2026
-                        ? 'border-slate-800 bg-slate-900 text-white shadow-md'
-                        : 'border-[#EDE8E1] bg-white hover:border-slate-400'
+                        ? 'border-[#0B1528] bg-[#0B1528] text-white shadow-md'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-300 text-[#0B1528]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider font-mono opacity-80">
-                        ⏪ PREVIOUS YEARS
+                        PREVIOUS YEARS
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${currentYear < 2026 ? 'bg-slate-800 text-slate-200' : 'bg-stone-100 text-slate-700'}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${currentYear < 2026 ? 'bg-white/15 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>
                         2021 – 2025
                       </span>
                     </div>
-                    <div className="mt-2 text-2xl font-black font-mono">105 Contracts</div>
-                    <p className="text-xs opacity-75 mt-0.5">Historical records & archived renewals. 100% resolved.</p>
-                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-current/10">
+                    <div className="mt-2 text-2xl font-bold font-serif tabular-nums">105 Contracts</div>
+                    <p className="text-xs opacity-80 mt-0.5">Historical records &amp; archived renewals. 100% resolved.</p>
+                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-current/15">
                       {previousYears.slice(-3).map((y) => (
                         <button
                           key={y}
@@ -1512,12 +1520,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             e.stopPropagation();
                             setCurrentYear(y);
                           }}
-                          className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-colors ${
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer ${
                             currentYear === y
                               ? 'bg-[#C84B31] text-white shadow-2xs'
                               : currentYear < 2026
-                              ? 'bg-slate-800 text-slate-300 hover:text-white'
-                              : 'bg-stone-100 text-slate-700 hover:bg-stone-200'
+                              ? 'bg-white/10 text-slate-200 hover:text-white'
+                              : 'bg-white text-slate-700 border border-slate-200'
                           }`}
                         >
                           {y}
@@ -1534,23 +1542,22 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     }}
                     className={`p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden ${
                       currentYear === 2026
-                        ? 'border-[#C84B31] bg-gradient-to-br from-[#C84B31]/10 via-white to-red-50/20 ring-2 ring-[#C84B31] shadow-md'
-                        : 'border-[#EDE8E1] bg-white hover:border-slate-400'
+                        ? 'border-[#C84B31] bg-rose-50/50 ring-2 ring-[#C84B31]/25 shadow-md'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-[#C84B31] flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C84B31] animate-ping" />
-                        🌟 CURRENT YEAR
+                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-[#C84B31]">
+                        CURRENT YEAR
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded-md font-bold bg-[#C84B31] text-white">
                         2026 (Live)
                       </span>
                     </div>
-                    <div className="mt-2 text-2xl font-black font-mono text-[#0B1528]">72 Contracts</div>
+                    <div className="mt-2 text-2xl font-bold font-serif text-[#0B1528] tabular-nums">72 Contracts</div>
                     <p className="text-xs text-slate-600 mt-0.5">Active operational execution: 12 Upcoming, 7 Expiring Soon.</p>
-                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-[#EDE8E1]">
-                      <span className="text-[11px] font-mono font-bold text-[#C84B31] bg-red-50 border border-red-200 px-2 py-0.5 rounded">
+                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-slate-200">
+                      <span className="text-[11px] font-mono font-bold text-[#C84B31] bg-white border border-rose-200 px-2 py-0.5 rounded-md">
                         Active Calendar Focus: Sep 2026
                       </span>
                     </div>
@@ -1564,21 +1571,21 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     }}
                     className={`p-4 rounded-xl border transition-all cursor-pointer ${
                       currentYear > 2026
-                        ? 'border-blue-600 bg-blue-900 text-white shadow-md'
-                        : 'border-[#EDE8E1] bg-white hover:border-slate-400'
+                        ? 'border-blue-700 bg-blue-700 text-white shadow-md'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-300 text-[#0B1528]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono opacity-80 text-blue-400">
-                        ⏩ UPCOMING YEARS
+                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono opacity-80">
+                        UPCOMING YEARS
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${currentYear > 2026 ? 'bg-blue-800 text-blue-200' : 'bg-blue-50 text-blue-700'}`}>
+                      <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${currentYear > 2026 ? 'bg-blue-900/50 text-blue-100' : 'bg-white text-blue-700 border border-blue-200'}`}>
                         2027 – 2032
                       </span>
                     </div>
-                    <div className="mt-2 text-2xl font-black font-mono">109 Contracts</div>
-                    <p className="text-xs opacity-75 mt-0.5">Forward strategic pipeline, multi-year leases & renewals.</p>
-                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-current/10">
+                    <div className="mt-2 text-2xl font-bold font-serif tabular-nums">109 Contracts</div>
+                    <p className="text-xs opacity-80 mt-0.5">Forward strategic pipeline, multi-year leases &amp; renewals.</p>
+                    <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-current/15">
                       {[2027, 2028, 2029, 2030].map((y) => (
                         <button
                           key={y}
@@ -1586,12 +1593,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             e.stopPropagation();
                             setCurrentYear(y);
                           }}
-                          className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-colors ${
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer ${
                             currentYear === y
-                              ? 'bg-white text-blue-900 shadow-2xs font-black'
+                              ? 'bg-white text-blue-800 shadow-2xs font-black'
                               : currentYear > 2026
-                              ? 'bg-blue-800 text-blue-200 hover:text-white'
-                              : 'bg-stone-100 text-slate-700 hover:bg-stone-200'
+                              ? 'bg-blue-800 text-blue-100 hover:text-white'
+                              : 'bg-white text-slate-700 border border-slate-200'
                           }`}
                         >
                           {y}
@@ -1601,16 +1608,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   </div>
                 </div>
 
-                {/* All Years Category Tabs & Year Selector Pill Bar */}
-                <div className="bg-[#FAF8F5] p-3 rounded-2xl border border-[#EDE8E1] space-y-3">
-                  {/* Category Filter Tabs */}
+                {/* All Years Category Tabs & Year Selector Bar */}
+                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#EDE8E1] text-xs font-semibold">
+                    <div className="flex items-center flex-wrap gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-semibold">
                       {[
                         { id: 'all', label: 'All Years Horizon' },
-                        { id: 'previous', label: '⏪ Previous (2021-2025)' },
-                        { id: 'current', label: '🌟 Current (2026)' },
-                        { id: 'upcoming', label: '⏩ Upcoming (2027-2032)' },
+                        { id: 'previous', label: 'Previous (2021-2025)' },
+                        { id: 'current', label: 'Current (2026)' },
+                        { id: 'upcoming', label: 'Upcoming (2027-2032)' },
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -1618,7 +1624,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
                             yearCategoryTab === tab.id
                               ? 'bg-[#0B1528] text-white font-bold shadow-2xs'
-                              : 'text-slate-600 hover:text-slate-900 hover:bg-stone-100'
+                              : 'text-slate-600 hover:text-[#0B1528] hover:bg-slate-50'
                           }`}
                         >
                           {tab.label}
@@ -1633,7 +1639,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
                   {/* Horizontal Interactive Year Selector Chips */}
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                    <span className="text-[11px] font-bold text-slate-400 font-mono uppercase tracking-wider mr-1 shrink-0">
+                    <span className="text-[11px] font-bold text-slate-500 font-mono uppercase tracking-wider mr-1 shrink-0">
                       Select Year:
                     </span>
                     {filteredYears.map((yr) => {
@@ -1648,20 +1654,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                             isSelected
                               ? isCurrent
-                                ? 'bg-[#C84B31] text-white shadow-md ring-2 ring-[#C84B31]/30 font-black'
-                                : isPrev
-                                ? 'bg-slate-900 text-white shadow-md'
-                                : 'bg-blue-600 text-white shadow-md'
+                                ? 'bg-[#C84B31] text-white shadow-sm ring-2 ring-[#C84B31]/30 font-black'
+                                : 'bg-[#0B1528] text-white shadow-sm'
                               : isCurrent
-                              ? 'bg-red-50 text-[#C84B31] border border-red-200 hover:bg-red-100'
-                              : 'bg-white text-slate-700 border border-[#EDE8E1] hover:bg-stone-100 hover:border-slate-400'
+                              ? 'bg-rose-50 text-[#C84B31] border border-rose-200'
+                              : 'bg-white text-[#0B1528] border border-slate-200 hover:border-slate-300'
                           }`}
                         >
-                          {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping" />}
                           <span>{yr}</span>
                           <span
                             className={`text-[9px] px-1 py-0.2 rounded font-sans uppercase font-medium ${
-                              isSelected ? 'bg-black/20 text-white' : 'text-slate-400'
+                              isSelected ? 'bg-black/15 text-white' : 'text-slate-500'
                             }`}
                           >
                             {isCurrent ? 'Live' : isPrev ? 'Archive' : 'Upcoming'}
@@ -1674,30 +1677,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
                 {/* Selected Year 12-Month Calendar Grid */}
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDE8E1] pb-2">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-extrabold text-base text-[#0B1528] tracking-tight">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                    <div className="flex items-center flex-wrap gap-2">
+                      <h4 className="font-serif font-bold text-lg text-[#0B1528] tracking-tight">
                         Year {currentYear} Renewal Calendar
                       </h4>
-                      <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                          currentYear === 2026
-                            ? 'bg-red-100 text-[#C84B31]'
-                            : currentYear < 2026
-                            ? 'bg-stone-200 text-slate-800'
-                            : 'bg-blue-100 text-blue-800'
-                        }`}
-                      >
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[#0B1528]">
                         {activeSummary.badge}
                       </span>
-                      <span className="text-xs font-mono font-bold text-slate-600">
+                      <span className="text-xs font-mono font-bold text-slate-500 tabular-nums">
                         ({activeSummary.totalContracts} Contracts Total)
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-500 italic">
-                      {activeSummary.description}
-                    </p>
+                    <p className="text-xs text-slate-500 italic">{activeSummary.description}</p>
                   </div>
 
                   {/* 12 Months Grid */}
@@ -1711,21 +1704,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         }}
                         className={`p-4 rounded-xl border transition-all cursor-pointer ${
                           m.highlight && currentYear === 2026
-                            ? 'border-[#C84B31] bg-[#C84B31]/5 ring-1 ring-[#C84B31] shadow-2xs hover:bg-[#C84B31]/10'
-                            : 'border-[#EDE8E1] bg-white hover:border-slate-400 hover:shadow-xs'
+                            ? 'border-amber-300 bg-amber-50/60 ring-1 ring-amber-200 shadow-2xs hover:bg-amber-50'
+                            : 'border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-300 hover:shadow-xs'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-sm text-[#0B1528]">{m.month}</span>
-                          <span className="text-xs font-mono font-bold text-[#C84B31]">
+                          <span className="text-xs font-mono font-bold text-blue-700 tabular-nums">
                             {m.count} Renewals
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#FAF8F5]">
+                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/70">
                           <span className="text-[11px] text-slate-500">{m.level}</span>
-                          
-                          {/* Visual Activity Dots */}
+
                           <div className="flex items-center gap-1">
                             {m.dots?.map((d, dIdx) => (
                               <span
@@ -1736,7 +1728,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                     : d === 'orange'
                                     ? 'bg-orange-500'
                                     : d === 'yellow'
-                                    ? 'bg-amber-400'
+                                    ? 'bg-yellow-500'
                                     : d === 'green'
                                     ? 'bg-emerald-500'
                                     : 'bg-blue-500'
@@ -1755,139 +1747,139 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
 
         {/* ======================================================== */}
-        {/* RIGHT-SIDE DETAIL PANEL (Calendar remains visible behind) */}
+        {/* RIGHT-SIDE DETAIL PANEL                                  */}
         {/* ======================================================== */}
         {activeEventDetail && (
           <div
-            className={`w-80 sm:w-96 shrink-0 bg-white rounded-2xl border border-[#EDE8E1] shadow-sm p-5 space-y-4 transition-all duration-200 ${
+            className={`w-80 sm:w-96 shrink-0 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4 transition-all duration-200 ${
               isDetailPanelOpen ? 'block' : 'hidden lg:block'
             }`}
           >
             {/* Header */}
-            <div className="border-b border-[#EDE8E1] pb-3 flex items-center justify-between">
+            <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                   CONTRACT DETAILS
                 </span>
-                <h3 className="font-bold text-base text-[#0B1528] mt-0.5 truncate max-w-[240px]">
+                <h3 className="font-serif font-bold text-lg text-[#0B1528] mt-0.5 truncate max-w-[250px]">
                   {activeEventDetail.contractName || selectedContractObj?.name}
                 </h3>
               </div>
               <button
                 onClick={() => setIsDetailPanelOpen(false)}
                 aria-label="Close panel"
-                className="text-slate-400 hover:text-black p-1 lg:hidden"
+                className="text-slate-400 hover:text-[#0B1528] p-1 lg:hidden cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Contract Properties List */}
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+            <div className="space-y-2 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Status</span>
-                <span className="font-bold text-[#C84B31] bg-red-50 px-2 py-0.5 rounded">
+                <span className="font-bold text-[#0B1528] bg-white border border-slate-200 px-2 py-0.5 rounded-md">
                   {selectedContractObj?.status || activeEventDetail.status || 'Expiring Soon'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Risk Classification</span>
                 <span className={`font-bold text-[11px] px-2 py-0.5 rounded-md border flex items-center gap-1.5 ${
                   (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'Critical'
-                    ? 'bg-rose-50 text-rose-800 border-rose-200'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
                     : (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'High'
-                    ? 'bg-orange-50 text-orange-800 border-orange-200'
+                    ? 'bg-orange-50 text-orange-700 border-orange-200'
                     : (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'Medium'
-                    ? 'bg-amber-50 text-amber-800 border-amber-200'
-                    : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    ? 'bg-amber-50 text-amber-700 border-amber-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 }`}>
                   <span className={`w-2 h-2 rounded-full ${
                     (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'Critical'
-                      ? 'bg-rose-600 ring-1 ring-rose-300'
+                      ? 'bg-rose-600'
                       : (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'High'
-                      ? 'bg-orange-500 ring-1 ring-orange-300'
+                      ? 'bg-orange-500'
                       : (selectedContractObj?.riskLevel || activeEventDetail.priority) === 'Medium'
-                      ? 'bg-amber-500 ring-1 ring-amber-300'
-                      : 'bg-emerald-500 ring-1 ring-emerald-300'
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-500'
                   }`} />
                   {selectedContractObj?.riskLevel || activeEventDetail.priority || 'Medium'}
                   {selectedContractObj?.riskScore !== undefined ? ` (${selectedContractObj.riskScore}/100)` : ''}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Renewal Status</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-[#0B1528]">
                   {selectedContractObj?.renewalStatus || selectedContractObj?.renewalStage || activeEventDetail.status || 'Active'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Contract Owner</span>
-                <span className="font-bold text-slate-800">
+                <span className="font-bold text-[#0B1528]">
                   {activeEventDetail.ownerName || selectedContractObj?.ownerName || 'Anuja'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Category</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-[#0B1528]">
                   {activeEventDetail.category || selectedContractObj?.type || 'Vendor'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Start Date</span>
-                <span className="font-mono font-medium text-slate-800">
+                <span className="font-mono font-medium text-[#0B1528] tabular-nums">
                   {selectedContractObj ? formatDate(selectedContractObj.startDate) : '25 Sep 2025'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Expiry Date</span>
-                <span className="font-mono font-medium text-slate-800">
+                <span className="font-mono font-medium text-[#0B1528] tabular-nums">
                   {selectedContractObj ? formatDate(selectedContractObj.endDate) : '25 Oct 2026'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Notice Period</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-[#0B1528] tabular-nums">
                   {selectedContractObj?.noticePeriodDays || 60} Days
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1 border-b border-slate-200/70">
                 <span className="text-slate-500">Days Remaining</span>
-                <span className="font-mono font-bold text-rose-600">
+                <span className="font-mono font-bold text-rose-600 tabular-nums">
                   {activeEventDetail.daysRemaining ??
                     (selectedContractObj ? calculateDaysRemaining(selectedContractObj.renewalDate) : 29)}{' '}
                   days
                 </span>
               </div>
 
-              <div className="flex items-center justify-between py-1 border-b border-[#FAF8F5]">
+              <div className="flex items-center justify-between py-1">
                 <span className="text-slate-500">Reminder Status</span>
-                <span className="font-medium text-slate-800">
+                <span className="font-medium text-[#0B1528]">
                   {activeEventDetail.reminderStatus || '30-Day reminder sent'}
                 </span>
               </div>
 
               {activeEventDetail.description && (
-                <div className="pt-2 text-slate-600 text-[11px] italic bg-[#FAF8F5] p-2.5 rounded-lg border border-[#EDE8E1]">
-                  "{activeEventDetail.description}"
+                <div className="mt-2 text-slate-700 text-[11px] italic bg-white p-2.5 rounded-lg border border-slate-200">
+                  &ldquo;{activeEventDetail.description}&rdquo;
                 </div>
               )}
             </div>
 
-            {/* Actions: View Contract, Edit Contract, Renew Contract, Create Escalation */}
-            <div className="pt-2 space-y-2">
+            {/* Actions */}
+            <div className="pt-1 space-y-2">
               <button
                 onClick={() => {
                   if (selectedContractObj) onSelectContract(selectedContractObj);
                 }}
-                className="w-full py-2 px-3 text-xs font-bold text-white bg-[#0B1528] hover:bg-slate-900 rounded-lg shadow-2xs transition-colors cursor-pointer text-center"
+                className="w-full py-2.5 px-3 text-xs font-bold uppercase tracking-wider text-white bg-[#0B1528] hover:bg-[#16243D] rounded-xl shadow-xs transition-colors cursor-pointer text-center"
               >
                 View Contract
               </button>
@@ -1899,7 +1891,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       onEditContract(selectedContractObj);
                     }
                   }}
-                  className="py-1.5 px-3 text-xs font-semibold text-slate-700 bg-[#FAF8F5] border border-[#D5CEC5] hover:bg-stone-100 rounded-lg transition-colors cursor-pointer"
+                  className="py-2 px-3 text-xs font-semibold text-[#0B1528] bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
                 >
                   Edit Contract
                 </button>
@@ -1910,7 +1902,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       onRenewContract(selectedContractObj);
                     }
                   }}
-                  className="py-1.5 px-3 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer"
+                  className="py-2 px-3 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-xl transition-colors cursor-pointer"
                 >
                   Renew Contract
                 </button>
@@ -1922,7 +1914,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     onTriggerEscalation(selectedContractObj);
                   }
                 }}
-                className="w-full py-2 px-3 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-300 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Create Escalation</span>
@@ -1934,16 +1926,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* 5. ADD EVENT MODAL */}
       {isAddEventModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="bg-white w-full max-w-md rounded-2xl border border-[#EDE8E1] shadow-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#EDE8E1] pb-3">
-              <h3 className="font-bold text-base text-[#0B1528]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1528]/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <div className="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="font-serif font-bold text-xl text-[#0B1528]">
                 Schedule Contract Event
               </h3>
               <button
                 onClick={() => setIsAddEventModalOpen(false)}
                 aria-label="Close"
-                className="text-slate-400 hover:text-black"
+                className="text-slate-400 hover:text-[#0B1528] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1951,24 +1943,24 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
             <form onSubmit={handleCreateEvent} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-700 font-bold mb-1">Contract Name / Title</label>
+                <label className="block text-[#0B1528] font-bold mb-1">Contract Name / Title</label>
                 <input
                   type="text"
                   required
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
                   placeholder="e.g. ABC Vendor Contract, Renewal Review"
-                  className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                  className="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#0B1528]"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Event Type</label>
+                  <label className="block text-[#0B1528] font-bold mb-1">Event Type</label>
                   <select
                     value={newEventType}
                     onChange={(e) => setNewEventType(e.target.value as CalendarEventType)}
-                    className="w-full px-2.5 py-2 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                    className="w-full px-2.5 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#0B1528]"
                   >
                     <option value="review">Renewal Review</option>
                     <option value="meeting">Renewal Meeting</option>
@@ -1980,62 +1972,62 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Owner</label>
+                  <label className="block text-[#0B1528] font-bold mb-1">Owner</label>
                   <input
                     type="text"
                     value={newEventOwner}
                     onChange={(e) => setNewEventOwner(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                    className="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#0B1528]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Date</label>
+                  <label className="block text-[#0B1528] font-bold mb-1">Date</label>
                   <input
                     type="date"
                     required
                     value={newEventDate}
                     onChange={(e) => setNewEventDate(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                    className="w-full px-2.5 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#0B1528]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Time</label>
+                  <label className="block text-[#0B1528] font-bold mb-1">Time</label>
                   <input
                     type="text"
                     value={newEventTime}
                     onChange={(e) => setNewEventTime(e.target.value)}
                     placeholder="10:00 AM"
-                    className="w-full px-2.5 py-1.5 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                    className="w-full px-2.5 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#0B1528]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">Description / Notes</label>
+                <label className="block text-[#0B1528] font-bold mb-1">Description / Notes</label>
                 <textarea
                   rows={2}
                   value={newEventNotes}
                   onChange={(e) => setNewEventNotes(e.target.value)}
                   placeholder="Key agenda points or review requirements..."
-                  className="w-full px-3 py-2 bg-[#FAF8F5] border border-[#D5CEC5] rounded-lg focus:outline-none focus:border-[#0B1528]"
+                  className="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#0B1528]"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#EDE8E1]">
+              <div className="pt-3 flex items-center justify-end gap-2 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsAddEventModalOpen(false)}
-                  className="px-3 py-1.5 text-slate-600 hover:bg-stone-100 rounded-lg cursor-pointer"
+                  className="px-3.5 py-2 text-slate-600 hover:text-[#0B1528] hover:bg-slate-100 rounded-xl cursor-pointer font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 font-bold text-white bg-[#C84B31] hover:bg-[#B33D25] rounded-lg cursor-pointer shadow-2xs"
+                  className="px-4 py-2 font-bold uppercase tracking-wider text-white bg-[#C84B31] hover:bg-[#b03e26] rounded-xl cursor-pointer shadow-xs"
                 >
                   Add Event
                 </button>
@@ -2047,82 +2039,82 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* FastAPI Codebase & Architecture Modal */}
       {isFastApiModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-[#0B1528]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#C84B31] text-white flex items-center justify-center font-bold text-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#0B1528] text-white flex items-center justify-center font-bold text-sm">
                   ⚡
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-[#0B1528]">
-                    MARS Calendar — FastAPI & Jinja2 Backend Architecture
+                  <h3 className="font-serif font-bold text-lg text-[#0B1528]">
+                    MARS Calendar — FastAPI &amp; Jinja2 Backend Architecture
                   </h3>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500">
                     Production Python stack: FastAPI + SQLite/PostgreSQL + Jinja2 + Vanilla JS
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsFastApiModalOpen(false)}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-200/60 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-[#0B1528] hover:bg-slate-200/70 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="px-6 py-2 border-b border-stone-200 bg-white flex items-center gap-2 overflow-x-auto text-xs font-semibold">
+            <div className="px-6 py-2.5 border-b border-slate-200 bg-white flex items-center gap-2 overflow-x-auto text-xs font-semibold">
               <button
                 onClick={() => setFastApiActiveTab('architecture')}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   fastApiActiveTab === 'architecture'
                     ? 'bg-[#0B1528] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                📁 Architecture & Commands
+                Architecture &amp; Commands
               </button>
               <button
                 onClick={() => setFastApiActiveTab('main')}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   fastApiActiveTab === 'main'
                     ? 'bg-[#0B1528] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                🐍 app/main.py
+                app/main.py
               </button>
               <button
                 onClick={() => setFastApiActiveTab('calendar_router')}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   fastApiActiveTab === 'calendar_router'
                     ? 'bg-[#0B1528] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                🛣️ routers/pages.py & calendar.py
+                routers/pages.py &amp; calendar.py
               </button>
               <button
                 onClick={() => setFastApiActiveTab('calendar_html')}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   fastApiActiveTab === 'calendar_html'
                     ? 'bg-[#0B1528] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                📄 templates/calendar.html
+                templates/calendar.html
               </button>
               <button
                 onClick={() => setFastApiActiveTab('calendar_css')}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   fastApiActiveTab === 'calendar_css'
                     ? 'bg-[#0B1528] text-white'
-                    : 'text-stone-600 hover:bg-stone-100'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                🎨 static/css/calendar.css
+                static/css/calendar.css
               </button>
             </div>
 
@@ -2337,13 +2329,13 @@ def get_calendar_page(
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-stone-200 bg-stone-50 flex items-center justify-between">
-              <span className="text-xs text-stone-500">
-                All files generated and ready in workspace: <code className="bg-stone-200 px-1 py-0.5 rounded text-stone-800">app/</code>, <code className="bg-stone-200 px-1 py-0.5 rounded text-stone-800">templates/</code>, <code className="bg-stone-200 px-1 py-0.5 rounded text-stone-800">static/</code>
+            <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+              <span className="text-xs text-slate-500">
+                All files generated and ready in workspace: <code className="bg-slate-200 px-1.5 py-0.5 rounded text-[#0B1528]">app/</code>, <code className="bg-slate-200 px-1.5 py-0.5 rounded text-[#0B1528]">templates/</code>, <code className="bg-slate-200 px-1.5 py-0.5 rounded text-[#0B1528]">static/</code>
               </span>
               <button
                 onClick={() => setIsFastApiModalOpen(false)}
-                className="px-4 py-1.5 text-xs font-bold text-white bg-[#0B1528] hover:bg-slate-800 rounded-lg cursor-pointer"
+                className="px-4 py-1.5 text-xs font-bold text-white bg-[#0B1528] hover:bg-[#16243D] rounded-xl cursor-pointer"
               >
                 Close Explorer
               </button>

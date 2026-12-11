@@ -329,7 +329,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                   AI OCR Scanner
                 </span>
               </div>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-slate-400">
                 Point camera at the contract paper to capture, extract Expiry Date &amp; Renewal Terms, and attach to a new contract entry.
               </p>
             </div>
@@ -337,7 +337,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
 
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
             title="Close camera"
           >
             <X className="w-5 h-5" />
@@ -413,7 +413,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Camera Feed Not Available</h3>
-                    <p className="text-xs text-stone-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                       {cameraError ||
                         'Camera permission may be blocked by your browser or no camera hardware was detected.'}
                     </p>
@@ -464,7 +464,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                       <h4 className="text-sm font-bold text-emerald-300">
                         {analysisStatus || 'Scanning Document Clauses...'}
                       </h4>
-                      <p className="text-xs text-stone-400 mt-1">
+                      <p className="text-xs text-slate-400 mt-1">
                         Extracting Expiry Date, Renewal Terms, and Counterparty via Gemini 3.8 Flash...
                       </p>
                     </div>
@@ -514,7 +514,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                       </span>
                       <div className="text-sm font-bold text-white mt-1">
                         {formatDate(extractedData.expiryDate)}
-                        <span className="text-[11px] font-normal text-stone-400 ml-2">
+                        <span className="text-[11px] font-normal text-slate-400 ml-2">
                           ({extractedData.expiryDate})
                         </span>
                       </div>
@@ -522,14 +522,14 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
 
                     {/* Agreement Name & Vendor */}
                     <div className="p-3 rounded-lg bg-black/50 border border-stone-800">
-                      <span className="text-[10px] uppercase font-bold text-stone-400 flex items-center gap-1">
+                      <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
                         <Building2 className="w-3 h-3" />
                         Agreement &amp; Vendor
                       </span>
                       <div className="font-semibold text-white mt-1 truncate" title={extractedData.contractName}>
                         {extractedData.contractName}
                       </div>
-                      <div className="text-[11px] text-stone-400 truncate">
+                      <div className="text-[11px] text-slate-400 truncate">
                         {extractedData.companyName}
                       </div>
                     </div>
@@ -542,7 +542,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                         <Clock className="w-3 h-3" />
                         Extracted Renewal Terms &amp; Conditions
                       </span>
-                      <span className="text-[10px] font-mono text-stone-400">
+                      <span className="text-[10px] font-mono text-slate-400">
                         Notice: {extractedData.noticePeriodDays ?? 60}d &bull; Auto-Renewal: {extractedData.autoRenewal ? 'Yes' : 'No'}
                       </span>
                     </span>
@@ -557,7 +557,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
 
           {/* Quick Physical Contract Presets (Allow instant test with 1-click) */}
           <div className="p-3 rounded-xl bg-stone-900/60 border border-stone-800 space-y-2">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-stone-400 block">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
               Or test with physical contract sample scans:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -576,7 +576,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
                     <FileText className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span className="truncate">{preset.title}</span>
                   </div>
-                  <div className="text-[10px] text-stone-400 mt-1 flex items-center justify-between">
+                  <div className="text-[10px] text-slate-400 mt-1 flex items-center justify-between">
                     <span>Exp: {preset.expiryDate}</span>
                     <span className="font-semibold text-stone-300">{formatCurrency(preset.value, 'INR')}</span>
                   </div>
@@ -601,7 +601,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-3 py-2 text-xs font-medium text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>Upload Photo</span>
@@ -612,7 +612,7 @@ export const CameraContractScannerModal: React.FC<CameraContractScannerModalProp
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
             >
               Cancel
             </button>

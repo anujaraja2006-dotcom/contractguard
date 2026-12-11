@@ -305,22 +305,23 @@ export const FeaturedModulesCarousel: React.FC<FeaturedModulesCarouselProps> = (
           - Background sits behind everything (lowest z-index: z-0); pill label, heading, subheading, and card row sit above it (z-10 / z-20)
           ========================================================================= */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-        {/* Warm-toned professional contract & documents photograph (paperwork, legal agreement folder, and pen) */}
+        {/* Local generated contract & governance photograph */}
         <img
-          src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=2400&q=80"
+          src="/src/assets/images/hero_contract_governance_bg_1795361675966.jpg"
           alt=""
           role="presentation"
-          className="absolute inset-0 w-full h-full object-cover object-center filter blur-[12px] sm:blur-[14px] scale-105 grayscale-[20%] opacity-25 transition-none"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center filter blur-[12px] sm:blur-[14px] scale-105 opacity-22 transition-none"
         />
 
-        {/* Static Light cream-to-white gradient wash */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/94 via-[#FFFFFF]/88 to-[#FAF8F5]/94" />
+        {/* Static Clean MARS Slate-to-White gradient wash */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/94 via-[#FFFFFF]/88 to-[#F8FAFC]/94" />
 
-        {/* Fading in from edges toward center: stays visible at corners/edges, fades to near-white behind heading & cards */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_65%_at_50%_45%,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.88)_40%,rgba(250,248,245,0.65)_70%,rgba(245,242,236,0.85)_100%)]" />
+        {/* Fading in from edges toward center */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_65%_at_50%_45%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.86)_42%,rgba(248,250,252,0.68)_72%,rgba(241,245,249,0.88)_100%)]" />
 
         {/* Faint edge vignette for depth */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(15,23,42,0.05)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(11,21,40,0.06)_100%)]" />
       </div>
 
       {/* =========================================================================

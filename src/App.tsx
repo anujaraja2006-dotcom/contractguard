@@ -72,8 +72,8 @@ import {
 } from './utils/dataLocalizer';
 
 export function App() {
-  // Navigation & View State: The Calendar item is highlighted as user is in Calendar module
-  const [currentTab, setCurrentTab] = useState<string>('calendar');
+  // Navigation & View State: Starts on 'home' (the previous primary website landing page)
+  const [currentTab, setCurrentTab] = useState<string>('home');
   const [calendarCategoryFilter, setCalendarCategoryFilter] = useState<string>('all');
   const [calendarWorkspaceFilter, setCalendarWorkspaceFilter] = useState<string>('all');
   const [historyStack, setHistoryStack] = useState<string[]>([]);
@@ -746,10 +746,18 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-800 font-sans selection:bg-[#243029] selection:text-white">
-      {/* Toast Notification Banner */}
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-[#0B1528] selection:text-white relative overflow-x-hidden">
+      {/* Clean Subtle Ambient Background Accents */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-blue-500/[0.04] rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 -right-40 w-[650px] h-[650px] bg-purple-500/[0.04] rounded-full blur-[160px]" />
+        <div className="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-emerald-500/[0.03] rounded-full blur-[150px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:28px_28px] opacity-35" />
+      </div>
+
+      {/* Toast Notification Banner with Glassmorphism */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-[#243029] text-white shadow-2xl text-xs font-medium border border-stone-700 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-24 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/90 backdrop-blur-xl text-white shadow-2xl text-xs font-medium border border-white/15 animate-in slide-in-from-bottom duration-200">
           {toast.type === 'success' ? (
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           ) : toast.type === 'alert' ? (
@@ -758,7 +766,7 @@ export function App() {
             <Bell className="w-4 h-4 text-amber-400 shrink-0" />
           )}
           <span>{toast.message}</span>
-          <button onClick={() => setToast(null)} className="ml-2 hover:text-stone-300">
+          <button onClick={() => setToast(null)} className="ml-2 hover:text-stone-300 cursor-pointer">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -1036,13 +1044,18 @@ export function App() {
         companyAutoRenewPolicy={currentCompanyPolicy}
       />
 
-      {/* AI Assistant Drawer */}
+      {/* Ask AI Floating Assistant & Chat Panel */}
       <AIAssistantDrawer
         isOpen={isAIAssistantOpen}
+        onOpen={() => setIsAIAssistantOpen(true)}
         onClose={() => setIsAIAssistantOpen(false)}
         contracts={localizedContracts}
+        documents={localizedDocuments}
         currentLanguage={currentLanguage}
         companyName={currentCompany.name}
+        currentUser={currentUser}
+        isAuthenticated={isAuthenticated}
+        onOpenAuth={handleOpenAuth}
         onSelectContract={(contract) => {
           setSelectedContract(contract);
           setIsDetailModalOpen(true);
@@ -1079,17 +1092,17 @@ export function App() {
       />
 
       {/* Subtle Footer */}
-      <footer className="border-t border-stone-200/80 bg-white py-6 text-center text-xs text-stone-400">
+      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 relative z-10">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>
-            ContractGuard • Multi-Company Indian SaaS Contract Renewal Reminder &amp; Repository
+            ContractGuard &middot; Multi-Company Indian SaaS Contract Renewal Reminder &amp; Repository
           </span>
           <div className="flex items-center gap-3">
             <span>English (Default)</span>
-            <span>•</span>
+            <span>&middot;</span>
             <button
               onClick={() => setIsFirstLoginLanguageOpen(true)}
-              className="text-stone-600 hover:text-stone-900 underline cursor-pointer"
+              className="text-[#0B1528] hover:text-[#C84B31] underline cursor-pointer font-medium"
             >
               Choose from 22 Regional Languages
             </button>

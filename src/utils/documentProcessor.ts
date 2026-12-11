@@ -146,7 +146,7 @@ export async function extractContractTermsFromDocument(params: {
       return {
         success: true,
         data: json.extractedData,
-        source: json.source || 'gemini-3.8-flash',
+        source: json.source || 'gemini-4-hydrogen',
       };
     } else {
       throw new Error(json.error || 'Extraction failed');
@@ -260,7 +260,7 @@ export function createPhysicalContractCanvasSnapshot(
   ctx.strokeRect(35, 35, 730, 1030);
 
   // Official header banner
-  ctx.fillStyle = '#243029';
+  ctx.fillStyle = '#0B1528';
   ctx.fillRect(50, 50, 700, 65);
 
   ctx.fillStyle = '#FFFFFF';
@@ -269,7 +269,7 @@ export function createPhysicalContractCanvasSnapshot(
   ctx.fillText('LEGAL CONTRACT & BINDING SERVICE AGREEMENT', 400, 90);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#1A231E';
+  ctx.fillStyle = '#16243D';
   ctx.font = 'bold 15px sans-serif';
   ctx.fillText(`AGREEMENT: ${title.toUpperCase()}`, 60, 150);
 
@@ -329,9 +329,9 @@ export function createPhysicalContractCanvasSnapshot(
   ctx.font = '10px sans-serif';
   ctx.fillText('PHYSICAL CONTRACT STAMP', 200, 905);
 
-  ctx.strokeStyle = '#243029';
+  ctx.strokeStyle = '#0B1528';
   ctx.strokeRect(500, 850, 200, 85);
-  ctx.fillStyle = '#243029';
+  ctx.fillStyle = '#0B1528';
   ctx.fillText('AUTHORIZED SIGNATURE', 600, 880);
   ctx.font = 'italic 13px serif';
   ctx.fillText('Vikram Malhotra (Senior VP)', 600, 910);
