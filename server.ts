@@ -8,24 +8,46 @@ import {
   ai,
   GEMINI_TEXT_MODEL,
   runAskAiChat,
-  analyzeUploadedDocument,
-  deleteUploadedDocument,
+  streamAskAiReply,
+  processAndStoreChatUpload,
+  transcribeAudioBuffer,
+  generateConversationTitle,
   sanitizeContracts,
   sanitizeRepositoryDocuments,
   sanitizeFileName,
   detectAllowedFileType,
   mapGeminiError,
 } from './server/askAiService';
+import {
+  listConversations,
+  getConversation,
+  createConversation,
+  updateConversation,
+  deleteConversation,
+  clearAllConversations,
+  enableConversationShare,
+  revokeConversationShare,
+  getSharedConversationByToken,
+  listMessages,
+  addMessage,
+  deleteMessage,
+  deleteMessagesFromIdInclusive,
+  clearConversationMessages,
+  getUploadedFilesByIds,
+  attachFilesToConversation,
+  deleteUploadedFileRecord,
+  listConversationUploadedFiles,
+} from './server/chatDb';
 
 dotenv.config();
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
 
-app.use(express.json({ limit: '25mb' }));
-app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+app.use(express.json({ limit: '30mb' }));
+app.use(express.urlencoded({ extended: true, limit: '30mb' }));
 
-// Helper to verify authorized user identity from request headers
+// Resolve authenticated user identity for strict per-user isolation
 function getAuthorizedOwnerKey(req: express.Request): string | null {
   const authFlag = String(req.header('x-contractguard-auth') || '').trim().toLowerCase();
   const userEmail = String(req.header('x-contractguard-user') || '').trim().toLowerCase();
@@ -35,7 +57,29 @@ function getAuthorizedOwnerKey(req: express.Request): string | null {
   return userEmail;
 }
 
-// Automated Document Processing API endpoint for contract PDFs & DOCX
+function requireAuthOwner(
+  req: express.Request,
+  res: express.Response
+): string | null {
+  const owner = getAuthorizedOwnerKey(req);
+  if (!owner) {
+    res.status(401).json({
+      success: false,
+      error: 'Please sign in to Contract Guard to access Ask AI conversations and uploads.',
+    });
+    return null;
+  }
+  return owner;
+}
+
+// ============================================================================
+// HEALTH & EXISTING DOCUMENT EXTRACTION ENDPOINT
+// ============================================================================
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', service: 'ContractGuard Ask AI & Document Intelligence API' });
+});
+
 app.post('/api/extract-contract', async (req, res) => {
   try {
     const { fileBase64, mimeType, fileName, contractText } = req.body || {};
@@ -63,9 +107,9 @@ app.post('/api/extract-contract', async (req, res) => {
       const base64Data = fileBase64.includes('base64,')
         ? fileBase64.split('base64,')[1]
         : fileBase64;
-      const detectedType = detectAllowedFileType(cleanFileName, mimeType);
+      const detected = detectAllowedFileType(cleanFileName, mimeType);
 
-      if (detectedType === 'docx') {
+      if (detected?.ext === 'docx') {
         const buffer = Buffer.from(base64Data, 'base64');
         const docxResult = await mammoth.extractRawText({ buffer });
         extractedDocxText = (docxResult.value || '').trim();
@@ -96,26 +140,9 @@ Analyze this contract document (${cleanFileName}).
 
 CRITICAL REQUIREMENTS:
 You MUST extract:
-1. 'expiryDate': The exact expiration or termination date of the agreement (format: YYYY-MM-DD). If not stated as a fixed calendar date, calculate it from the effective/commencement date plus the term (e.g., 1 year, 2 years, 3 years from start date).
-2. 'renewalTerms': A thorough, complete extraction of the Renewal Terms and Conditions clause. Include:
-   - Notice deadline requirement (e.g. 30, 45, 60, or 90 days prior written notice)
-   - Auto-renewal / evergreen renewal provisions (e.g. automatically renews for successive 1-year terms unless terminated)
-   - Price adjustment or escalation caps upon renewal (e.g. CPI indexation, max 5% increase)
-   - Extension options and mutual consent requirements
-   - Termination for convenience window before renewal cutoff
-
-Also extract:
-3. 'contractName': Official agreement title.
-4. 'companyName': Counterparty / vendor / client company entity name.
-5. 'startDate': Contract commencement or effective date (format: YYYY-MM-DD).
-6. 'renewalDate': Target milestone date when renewal decision must be enacted (format: YYYY-MM-DD, typically 30-60 days before expiry date).
-7. 'noticePeriodDays': Number of days required for renewal notice.
-8. 'autoRenewal': Boolean indicating if automatic renewal is enabled.
-9. 'contractValue': Monetary value or annual commitment amount as a number.
-10. 'currency': Currency symbol or code (INR, USD, EUR, GBP).
-11. 'type': One of: Vendor Agreement, Service Agreement, Software License, Lease/Rental Agreement, Maintenance Agreement, Non-Disclosure Agreement (NDA), Employment Contract, Partnership Agreement, Customer Agreement.
-12. 'paymentFrequency': Monthly, Quarterly, Half-yearly, Annual, One-time.
-13. 'description': Executive summary of scope and deliverables.
+1. 'expiryDate': The exact expiration or termination date of the agreement (format: YYYY-MM-DD). If not stated as a fixed calendar date, calculate it from the effective/commencement date plus the term.
+2. 'renewalTerms': A thorough extraction of the Renewal Terms and Conditions clause.
+Also extract: contractName, companyName, startDate, renewalDate, noticePeriodDays, autoRenewal, contractValue, currency, type, paymentFrequency, description.
 
 ${combinedText ? `Context text from document:\n${combinedText.slice(0, 60000)}\n` : ''}
 `;
@@ -130,61 +157,19 @@ ${combinedText ? `Context text from document:\n${combinedText.slice(0, 60000)}\n
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            expiryDate: {
-              type: Type.STRING,
-              description: 'The exact contract expiry date or end date in YYYY-MM-DD format.',
-            },
-            renewalTerms: {
-              type: Type.STRING,
-              description:
-                'Detailed extraction of the renewal terms and conditions: renewal notice deadlines, evergreen provisions, auto-extension clauses, price escalation caps, renegotiation conditions, and cancellation windows.',
-            },
-            contractName: {
-              type: Type.STRING,
-              description: 'Official title or name of the agreement.',
-            },
-            companyName: {
-              type: Type.STRING,
-              description: 'Name of the vendor, counterparty, client, or supplier.',
-            },
-            startDate: {
-              type: Type.STRING,
-              description: 'Contract commencement or effective date in YYYY-MM-DD format.',
-            },
-            renewalDate: {
-              type: Type.STRING,
-              description:
-                'The scheduled date when renewal decision or notice must be given in YYYY-MM-DD format.',
-            },
-            noticePeriodDays: {
-              type: Type.INTEGER,
-              description: 'Number of calendar days required for prior written notice.',
-            },
-            autoRenewal: {
-              type: Type.BOOLEAN,
-              description: 'True if contract contains automatic renewal or rollover clause.',
-            },
-            contractValue: {
-              type: Type.NUMBER,
-              description: 'Total financial commitment or annual value as a numeric amount.',
-            },
-            currency: {
-              type: Type.STRING,
-              description: 'INR, USD, EUR, or GBP.',
-            },
-            type: {
-              type: Type.STRING,
-              description:
-                'Vendor Agreement, Service Agreement, Software License, Lease/Rental Agreement, etc.',
-            },
-            paymentFrequency: {
-              type: Type.STRING,
-              description: 'Monthly, Quarterly, Half-yearly, Annual, One-time.',
-            },
-            description: {
-              type: Type.STRING,
-              description: 'Executive summary of scope, service levels, and key deliverables.',
-            },
+            expiryDate: { type: Type.STRING },
+            renewalTerms: { type: Type.STRING },
+            contractName: { type: Type.STRING },
+            companyName: { type: Type.STRING },
+            startDate: { type: Type.STRING },
+            renewalDate: { type: Type.STRING },
+            noticePeriodDays: { type: Type.INTEGER },
+            autoRenewal: { type: Type.BOOLEAN },
+            contractValue: { type: Type.NUMBER },
+            currency: { type: Type.STRING },
+            type: { type: Type.STRING },
+            paymentFrequency: { type: Type.STRING },
+            description: { type: Type.STRING },
           },
           required: ['expiryDate', 'renewalTerms'],
         },
@@ -209,70 +194,530 @@ ${combinedText ? `Context text from document:\n${combinedText.slice(0, 60000)}\n
   }
 });
 
-// Health check endpoint
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'ContractGuard Ask AI & Document Intelligence API' });
+// ============================================================================
+// ASK AI PERSISTENT CONVERSATIONS API (Strictly Per-User Isolated)
+// ============================================================================
+
+// List conversations (with optional search query)
+app.get('/api/ask-ai/conversations', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const search = typeof req.query.search === 'string' ? req.query.search : undefined;
+    const conversations = listConversations(ownerKey, search);
+    return res.json({ success: true, conversations });
+  } catch (err: any) {
+    console.error('Failed to list conversations:', err);
+    return res.status(500).json({ success: false, error: 'Failed to load chat history.' });
+  }
 });
 
-// Shared handler for Ask AI conversational contract & document intelligence
-async function handleAskAiChatRequest(req: express.Request, res: express.Response) {
+// Create a new conversation
+app.post('/api/ask-ai/conversations', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const { title, language } = req.body || {};
+    const conversation = createConversation(
+      ownerKey,
+      typeof title === 'string' ? title : 'New Chat',
+      typeof language === 'string' ? language : 'Auto'
+    );
+    return res.status(201).json({ success: true, conversation });
+  } catch (err: any) {
+    console.error('Failed to create conversation:', err);
+    return res.status(500).json({ success: false, error: 'Failed to create conversation.' });
+  }
+});
+
+// Clear ALL conversations for the authenticated user
+app.delete('/api/ask-ai/conversations', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const deletedCount = clearAllConversations(ownerKey);
+    return res.json({ success: true, deletedCount });
+  } catch (err: any) {
+    console.error('Failed to clear conversations:', err);
+    return res.status(500).json({ success: false, error: 'Failed to clear chat history.' });
+  }
+});
+
+// Get single conversation with full messages & uploaded files
+app.get('/api/ask-ai/conversations/:id', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const conversation = getConversation(convId, ownerKey);
+    if (!conversation) {
+      return res.status(404).json({ success: false, error: 'Conversation not found.' });
+    }
+    const messages = listMessages(convId, ownerKey);
+    const files = listConversationUploadedFiles(convId, ownerKey).map((f) => ({
+      id: f.id,
+      fileName: f.fileName,
+      fileExt: f.fileExt,
+      mimeType: f.mimeType,
+      fileSize: f.fileSize,
+      isImage: f.isImage,
+      previewDataUrl: f.previewDataUrl || undefined,
+    }));
+    return res.json({ success: true, conversation, messages, files });
+  } catch (err: any) {
+    console.error('Failed to load conversation:', err);
+    return res.status(500).json({ success: false, error: 'Failed to load conversation.' });
+  }
+});
+
+// Rename or update language of a conversation
+app.patch('/api/ask-ai/conversations/:id', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const { title, language } = req.body || {};
+    const updated = updateConversation(convId, ownerKey, {
+      ...(typeof title === 'string' ? { title } : {}),
+      ...(typeof language === 'string' ? { language } : {}),
+    });
+    if (!updated) {
+      return res.status(404).json({ success: false, error: 'Conversation not found.' });
+    }
+    return res.json({ success: true, conversation: updated });
+  } catch (err: any) {
+    console.error('Failed to update conversation:', err);
+    return res.status(500).json({ success: false, error: 'Failed to update conversation.' });
+  }
+});
+
+// Delete a single conversation
+app.delete('/api/ask-ai/conversations/:id', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const deleted = deleteConversation(convId, ownerKey);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Conversation not found.' });
+    }
+    return res.json({ success: true });
+  } catch (err: any) {
+    console.error('Failed to delete conversation:', err);
+    return res.status(500).json({ success: false, error: 'Failed to delete conversation.' });
+  }
+});
+
+// Clear all messages inside one conversation
+app.delete('/api/ask-ai/conversations/:id/messages', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const cleared = clearConversationMessages(convId, ownerKey);
+    if (!cleared) {
+      return res.status(404).json({ success: false, error: 'Conversation not found.' });
+    }
+    return res.json({ success: true });
+  } catch (err: any) {
+    console.error('Failed to clear conversation messages:', err);
+    return res.status(500).json({ success: false, error: 'Failed to clear conversation.' });
+  }
+});
+
+// Delete an individual message
+app.delete('/api/ask-ai/conversations/:id/messages/:messageId', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const messageId = String(req.params.messageId || '').slice(0, 100);
+    const deleted = deleteMessage(convId, messageId, ownerKey);
+    if (!deleted) {
+      return res.status(404).json({ success: false, error: 'Message not found.' });
+    }
+    return res.json({ success: true });
+  } catch (err: any) {
+    console.error('Failed to delete message:', err);
+    return res.status(500).json({ success: false, error: 'Failed to delete message.' });
+  }
+});
+
+// Truncate messages from a given messageId onward (for Edit & Resend / Regenerate)
+app.post('/api/ask-ai/conversations/:id/truncate/:messageId', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const messageId = String(req.params.messageId || '').slice(0, 100);
+    const ok = deleteMessagesFromIdInclusive(convId, messageId, ownerKey);
+    if (!ok) {
+      return res.status(404).json({ success: false, error: 'Target message not found.' });
+    }
+    const messages = listMessages(convId, ownerKey);
+    return res.json({ success: true, messages });
+  } catch (err: any) {
+    console.error('Failed to truncate messages:', err);
+    return res.status(500).json({ success: false, error: 'Failed to update conversation.' });
+  }
+});
+
+// ============================================================================
+// SECURE CONVERSATION SHARING
+// ============================================================================
+
+app.post('/api/ask-ai/conversations/:id/share', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const shared = enableConversationShare(convId, ownerKey);
+    if (!shared) {
+      return res.status(404).json({ success: false, error: 'Conversation not found.' });
+    }
+    return res.json({ success: true, shareToken: shared.shareToken });
+  } catch (err: any) {
+    console.error('Failed to enable sharing:', err);
+    return res.status(500).json({ success: false, error: 'Failed to create share link.' });
+  }
+});
+
+app.delete('/api/ask-ai/conversations/:id/share', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const convId = String(req.params.id || '').slice(0, 100);
+    const revoked = revokeConversationShare(convId, ownerKey);
+    return res.json({ success: true, revoked });
+  } catch (err: any) {
+    console.error('Failed to revoke sharing:', err);
+    return res.status(500).json({ success: false, error: 'Failed to revoke share link.' });
+  }
+});
+
+// Read-only public shared conversation view (strips owner identity)
+app.get('/api/ask-ai/shared/:token', (req, res) => {
+  try {
+    const token = String(req.params.token || '').slice(0, 120);
+    const shared = getSharedConversationByToken(token);
+    if (!shared) {
+      return res.status(404).json({
+        success: false,
+        error: 'This shared conversation link is invalid or has been revoked.',
+      });
+    }
+    return res.json({ success: true, ...shared });
+  } catch (err: any) {
+    console.error('Failed to load shared conversation:', err);
+    return res.status(500).json({ success: false, error: 'Failed to load shared conversation.' });
+  }
+});
+
+// ============================================================================
+// MULTI-FORMAT FILE & IMAGE UPLOAD + VOICE TRANSCRIPTION
+// ============================================================================
+
+app.post('/api/ask-ai/upload', async (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const { fileName, mimeType, fileBase64, conversationId } = req.body || {};
+    if (!fileBase64 || typeof fileBase64 !== 'string') {
+      return res.status(400).json({ success: false, error: 'No file content provided.' });
+    }
+
+    let validConvId: string | null = null;
+    if (typeof conversationId === 'string' && conversationId.trim()) {
+      const conv = getConversation(conversationId.trim(), ownerKey);
+      if (conv) validConvId = conv.id;
+    }
+
+    const attachment = await processAndStoreChatUpload({
+      fileName: typeof fileName === 'string' ? fileName : 'Uploaded_File',
+      mimeType: typeof mimeType === 'string' ? mimeType : undefined,
+      fileBase64,
+      ownerKey,
+      conversationId: validConvId,
+    });
+
+    return res.status(201).json({ success: true, file: attachment });
+  } catch (err: any) {
+    console.error('File upload error:', err?.message || err);
+    const status = Number(err?.status || 500);
+    return res.status(status >= 400 && status < 600 ? status : 500).json({
+      success: false,
+      error: err?.message || 'Failed to upload file.',
+    });
+  }
+});
+
+app.delete('/api/ask-ai/files/:fileId', (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  const fileId = String(req.params.fileId || '').slice(0, 100);
+  const removed = deleteUploadedFileRecord(fileId, ownerKey);
+  return res.json({ success: true, removed });
+});
+
+app.post('/api/ask-ai/transcribe', async (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  try {
+    const { audioBase64, mimeType, languageHint } = req.body || {};
+    if (!audioBase64 || typeof audioBase64 !== 'string') {
+      return res.status(400).json({ success: false, error: 'No audio recording provided.' });
+    }
+
+    const transcript = await transcribeAudioBuffer({
+      audioBase64,
+      mimeType: typeof mimeType === 'string' ? mimeType : 'audio/webm',
+      languageHint: typeof languageHint === 'string' ? languageHint : undefined,
+    });
+
+    return res.json({ success: true, transcript });
+  } catch (err: any) {
+    console.error('Audio transcription error:', err?.message || err);
+    const mapped = mapGeminiError(err);
+    return res.status(mapped.status).json({
+      success: false,
+      error: mapped.message,
+    });
+  }
+});
+
+// ============================================================================
+// STREAMING SSE CHAT ENDPOINT (With Persistence, Auto-Titling & Abort Support)
+// ============================================================================
+
+app.post('/api/ask-ai/conversations/:id/stream', async (req, res) => {
+  const ownerKey = requireAuthOwner(req, res);
+  if (!ownerKey) return;
+
+  const convId = String(req.params.id || '').slice(0, 100);
+  const conversation = getConversation(convId, ownerKey);
+  if (!conversation) {
+    return res.status(404).json({ success: false, error: 'Conversation not found.' });
+  }
+
+  const {
+    message = '',
+    fileIds = [],
+    contracts = [],
+    documents = [],
+    companyName = 'Contract Guard Organization',
+    languagePreference = conversation.language || 'Auto',
+    focusedContractId,
+    skipUserPersist = false,
+  } = req.body || {};
+
+  const trimmedMessage = typeof message === 'string' ? message.trim() : '';
+  const cleanFileIds = Array.isArray(fileIds)
+    ? fileIds.filter((id): id is string => typeof id === 'string' && id.startsWith('file_')).slice(0, 10)
+    : [];
+
+  if (!trimmedMessage && cleanFileIds.length === 0 && !skipUserPersist) {
+    return res.status(400).json({
+      success: false,
+      error: 'Please enter a message or attach a file.',
+    });
+  }
+
+  if (trimmedMessage.length > 10000) {
+    return res.status(400).json({
+      success: false,
+      error: 'Message is too long (maximum 10,000 characters).',
+    });
+  }
+
+  // Link newly uploaded files to this conversation
+  if (cleanFileIds.length > 0) {
+    attachFilesToConversation(cleanFileIds, convId, ownerKey);
+  }
+  const attachedFileRecords = getUploadedFilesByIds(cleanFileIds, ownerKey);
+  const attachmentMetas = attachedFileRecords.map((f) => ({
+    id: f.id,
+    fileName: f.fileName,
+    fileExt: f.fileExt,
+    mimeType: f.mimeType,
+    fileSize: f.fileSize,
+    isImage: f.isImage,
+    previewDataUrl: f.previewDataUrl || undefined,
+  }));
+
+  // Load prior conversation history BEFORE persisting current turn
+  const priorMessages = listMessages(convId, ownerKey);
+  const isFirstTurn = priorMessages.length === 0;
+
+  let persistedUserMessage = priorMessages[priorMessages.length - 1] || null;
+  if (!skipUserPersist) {
+    const userDisplayContent =
+      trimmedMessage ||
+      (attachedFileRecords.length > 1
+        ? `Uploaded ${attachedFileRecords.length} files for analysis.`
+        : `Uploaded ${attachedFileRecords[0]?.fileName || 'file'} for analysis.`);
+
+    persistedUserMessage = addMessage({
+      conversationId: convId,
+      ownerKey,
+      role: 'user',
+      content: userDisplayContent,
+      attachments: attachmentMetas,
+    });
+  }
+
+  // Build clean history for Gemini (excluding the latest user turn we're about to send)
+  const historyForModel = (
+    skipUserPersist ? priorMessages.slice(0, -1) : priorMessages
+  ).map((m) => ({
+    role: m.role,
+    text: m.content,
+  }));
+
+  const effectivePrompt =
+    trimmedMessage ||
+    (skipUserPersist && persistedUserMessage ? persistedUserMessage.content : '');
+
+  // Switch response to Server-Sent Events (SSE)
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+
+  const sendSse = (event: string, payload: unknown) => {
+    if (!res.writableEnded) {
+      res.write(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`);
+    }
+  };
+
+  if (persistedUserMessage) {
+    sendSse('userMessage', { message: persistedUserMessage });
+  }
+
+  const abortController = new AbortController();
+  req.on('close', () => {
+    if (!res.writableEnded) {
+      abortController.abort();
+    }
+  });
+
+  // Fire-and-forget meaningful title generation on first turn
+  const titlePromise =
+    isFirstTurn || conversation.title === 'New Chat' || conversation.title === 'New Conversation'
+      ? generateConversationTitle(
+          effectivePrompt,
+          attachedFileRecords.map((f) => f.fileName)
+        ).then((newTitle) => {
+          updateConversation(convId, ownerKey, {
+            title: newTitle,
+            language: typeof languagePreference === 'string' ? languagePreference : 'Auto',
+          });
+          sendSse('title', { title: newTitle });
+          return newTitle;
+        })
+      : Promise.resolve(conversation.title);
+
+  try {
+    const sanitizedContracts = sanitizeContracts(contracts);
+    const sanitizedDocs = sanitizeRepositoryDocuments(documents);
+
+    const result = await streamAskAiReply({
+      message: effectivePrompt,
+      history: historyForModel,
+      contracts: sanitizedContracts,
+      repositoryDocuments: sanitizedDocs,
+      ownerKey,
+      conversationId: convId,
+      currentTurnFileIds:
+        cleanFileIds.length > 0
+          ? cleanFileIds
+          : skipUserPersist && persistedUserMessage
+          ? persistedUserMessage.attachments.map((a) => a.id)
+          : [],
+      companyName:
+        typeof companyName === 'string' ? companyName.slice(0, 160) : 'Contract Guard',
+      languagePreference:
+        typeof languagePreference === 'string' ? languagePreference.slice(0, 40) : 'Auto',
+      focusedContractId:
+        typeof focusedContractId === 'string' ? focusedContractId.slice(0, 100) : undefined,
+      signal: abortController.signal,
+      onToolCall: (toolName) => {
+        sendSse('tool', { toolName });
+      },
+      onDelta: (delta) => {
+        sendSse('delta', { text: delta });
+      },
+    });
+
+    await titlePromise.catch(() => {});
+
+    let assistantRecord = null;
+    if (result.reply.trim()) {
+      assistantRecord = addMessage({
+        conversationId: convId,
+        ownerKey,
+        role: 'model',
+        content: result.reply,
+        citedContractIds: result.citedContractIds,
+        toolsUsed: result.toolsUsed,
+      });
+    }
+
+    sendSse('done', {
+      message: assistantRecord,
+      aborted: result.aborted,
+      citedContractIds: result.citedContractIds,
+      toolsUsed: result.toolsUsed,
+    });
+    res.end();
+  } catch (err: any) {
+    console.error('SSE stream error:', err?.message || err);
+    const mapped = mapGeminiError(err);
+    sendSse('error', { error: mapped.message, status: mapped.status });
+    res.end();
+  }
+});
+
+// Backwards-compatible non-streaming endpoint
+app.post('/api/chat-assistant', async (req, res) => {
   try {
     const {
       message,
       history = [],
       contracts = [],
       documents = [],
-      attachedDocIds = [],
       companyName = 'Contract Guard Organization',
-      language = 'English',
+      language = 'Auto',
       focusedContractId,
     } = req.body || {};
 
     if (!message || typeof message !== 'string' || !message.trim()) {
-      return res.status(400).json({
-        success: false,
-        error: 'Please enter a message to ask Ask AI.',
-      });
+      return res.status(400).json({ success: false, error: 'Please enter a message.' });
     }
 
-    if (message.length > 8000) {
-      return res.status(400).json({
-        success: false,
-        error: 'Message is too long. Please keep questions under 8,000 characters.',
-      });
-    }
-
-    // Resolve authorized owner key for uploaded document isolation
-    const authorizedOwner = getAuthorizedOwnerKey(req);
-    const safeAttachedDocIds =
-      authorizedOwner && Array.isArray(attachedDocIds)
-        ? attachedDocIds
-            .filter((id): id is string => typeof id === 'string' && id.startsWith('askdoc-'))
-            .slice(0, 10)
-        : [];
-
-    const sanitizedContracts = sanitizeContracts(contracts);
-    const sanitizedDocs = sanitizeRepositoryDocuments(documents);
-    const sanitizedHistory = Array.isArray(history)
-      ? history
-          .filter(
-            (h: any) =>
-              h &&
-              (h.role === 'user' || h.role === 'model') &&
-              typeof h.text === 'string'
-          )
-          .slice(-16)
-      : [];
-
+    const ownerKey = getAuthorizedOwnerKey(req) || 'guest';
     const result = await runAskAiChat({
       message: message.trim(),
-      history: sanitizedHistory,
-      contracts: sanitizedContracts,
-      repositoryDocuments: sanitizedDocs,
-      ownerKey: authorizedOwner || 'guest',
-      attachedDocIds: safeAttachedDocIds,
+      history: Array.isArray(history) ? history.slice(-14) : [],
+      contracts: sanitizeContracts(contracts),
+      repositoryDocuments: sanitizeRepositoryDocuments(documents),
+      ownerKey,
       companyName: typeof companyName === 'string' ? companyName.slice(0, 160) : 'Contract Guard',
-      language: typeof language === 'string' ? language.slice(0, 60) : 'English',
+      language: typeof language === 'string' ? language.slice(0, 40) : 'Auto',
       focusedContractId:
         typeof focusedContractId === 'string' ? focusedContractId.slice(0, 100) : undefined,
     });
@@ -285,69 +730,9 @@ async function handleAskAiChatRequest(req: express.Request, res: express.Respons
       source: result.model,
     });
   } catch (err: any) {
-    console.error('Server error in Ask AI chat endpoint:', err?.message || err);
     const mapped = mapGeminiError(err);
-    return res.status(mapped.status).json({
-      success: false,
-      error: mapped.message,
-    });
+    return res.status(mapped.status).json({ success: false, error: mapped.message });
   }
-}
-
-app.post('/api/ask-ai/chat', handleAskAiChatRequest);
-app.post('/api/chat-assistant', handleAskAiChatRequest);
-
-// Document Intelligence Upload & Analysis endpoint (PDF & DOCX — authorized users only)
-app.post('/api/ask-ai/upload-document', async (req, res) => {
-  try {
-    const ownerKey = getAuthorizedOwnerKey(req);
-    if (!ownerKey) {
-      return res.status(401).json({
-        success: false,
-        error:
-          'Authentication required. Please sign in to upload and analyze PDF or DOCX contracts with Ask AI.',
-      });
-    }
-
-    const { fileName, mimeType, fileBase64 } = req.body || {};
-    if (!fileBase64 || typeof fileBase64 !== 'string') {
-      return res.status(400).json({
-        success: false,
-        error: 'No document file was provided.',
-      });
-    }
-
-    const analysis = await analyzeUploadedDocument({
-      fileName: typeof fileName === 'string' ? fileName : 'Contract.pdf',
-      mimeType: typeof mimeType === 'string' ? mimeType : undefined,
-      fileBase64,
-      ownerKey,
-    });
-
-    return res.json({
-      success: true,
-      analysis,
-      source: GEMINI_TEXT_MODEL,
-    });
-  } catch (err: any) {
-    console.error('Server error in Ask AI document upload:', err?.message || err);
-    const mapped = mapGeminiError(err);
-    return res.status(mapped.status).json({
-      success: false,
-      error: mapped.message,
-    });
-  }
-});
-
-// Remove uploaded document from active Ask AI session
-app.delete('/api/ask-ai/document/:docId', (req, res) => {
-  const ownerKey = getAuthorizedOwnerKey(req);
-  if (!ownerKey) {
-    return res.status(401).json({ success: false, error: 'Authentication required.' });
-  }
-  const docId = String(req.params.docId || '').slice(0, 100);
-  const removed = deleteUploadedDocument(docId, ownerKey);
-  return res.json({ success: true, removed });
 });
 
 async function startServer() {

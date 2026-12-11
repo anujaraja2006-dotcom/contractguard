@@ -16,6 +16,7 @@ import { IndianLanguage, SUPPORTED_LANGUAGES } from '../i18n/languages';
 import { LanguageCode } from '../types';
 import { FeaturedModulesCarousel } from './FeaturedModulesCarousel';
 import { ThankYouSection } from './ThankYouSection';
+import { HowContractGuardWorks } from './workflow/HowContractGuardWorks';
 
 interface LandingPageProps {
   t: TranslationDictionary;
@@ -236,67 +237,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 3. SECTION — HOW IT WORKS (Numbered Process 01 to 04) */}
-      <section className="py-20 bg-[#F1F5F9] border-y border-slate-200 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#C84B31]">
-              Seamless Workflow
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0F172A] mt-2">
-              How Contractly Works
-            </h2>
-            <p className="text-slate-600 text-base sm:text-lg mt-3">
-              A structured lifecycle that protects your enterprise from surprise renewals and
-              regulatory penalties.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                number: '01',
-                title: 'Add Your Contracts',
-                desc: 'Upload agreements or enter details with custom fields, departments, notice periods, and counterparties.',
-                floatClass: 'workflow-card-float-1',
-              },
-              {
-                number: '02',
-                title: 'Track Important Dates',
-                desc: 'Automated calculation of days remaining, notice deadlines, and portfolio risk classifications.',
-                floatClass: 'workflow-card-float-2',
-              },
-              {
-                number: '03',
-                title: 'Get Timely Reminders',
-                desc: 'Configurable alerts sent at 90, 60, 30, 15, 7, and 1 day before expiry with multi-tier escalation.',
-                floatClass: 'workflow-card-float-3',
-              },
-              {
-                number: '04',
-                title: 'Renew With Confidence',
-                desc: 'Follow the Review → Negotiation → Approval workflow and preserve complete historical audit logs.',
-                floatClass: 'workflow-card-float-4',
-              },
-            ].map((step) => (
-              <div
-                key={step.number}
-                className={`workflow-card-float ${step.floatClass} h-full`}
-              >
-                <div className="workflow-card-surface bg-white p-7 rounded-2xl border border-slate-200 shadow-xs h-full flex flex-col justify-between">
-                  <div>
-                    <div className="font-serif text-5xl font-light text-slate-400 mb-4">
-                      {step.number}
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">{step.title}</h3>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 3. SECTION — HOW CONTRACT GUARD WORKS (Interactive Animated Walkthrough) */}
+      <HowContractGuardWorks />
 
       {/* 4. ANIMATED SECTION — KEY CAPABILITIES */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
